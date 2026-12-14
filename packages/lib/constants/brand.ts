@@ -2,7 +2,7 @@ import { env } from '../utils/env';
 import { APP_I18N_OPTIONS, SUPPORTED_LANGUAGE_CODES, type SupportedLanguageCodes } from './locales';
 
 export const DEFAULT_BRAND_NAME = 'CM Sign';
-export const DEFAULT_BRAND_COMPANY_NAME = 'CM Solar & Engenharia';
+export const DEFAULT_BRAND_COMPANY_NAME = 'CM Sign';
 
 /**
  * Product name shown everywhere the upstream app says "Documenso".

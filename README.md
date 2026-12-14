@@ -4,13 +4,11 @@
 
 <p align="center">
   Assinatura eletrônica de documentos com validade jurídica, trilha de auditoria e certificado digital.
-  <br>
-  Desenvolvido pela <strong>CM Solar & Engenharia</strong>.
 </p>
 
 ## Sobre o CM Sign
 
-O CM Sign é a plataforma de assinatura eletrônica da CM Solar & Engenharia. Ele permite enviar contratos e documentos para assinatura, acompanhar cada etapa e guardar a prova de quem assinou, quando e de onde.
+O CM Sign é uma plataforma de assinatura eletrônica. Ele permite enviar contratos e documentos para assinatura, acompanhar cada etapa e guardar a prova de quem assinou, quando e de onde.
 
 Principais recursos:
 
@@ -32,7 +30,7 @@ Nome, logo, cores e padrões regionais são definidos por variáveis de ambiente
 | Variável | Padrão |
 | --- | --- |
 | `NEXT_PUBLIC_BRAND_NAME` | `CM Sign` |
-| `NEXT_PUBLIC_BRAND_COMPANY_NAME` | `CM Solar & Engenharia` |
+| `NEXT_PUBLIC_BRAND_COMPANY_NAME` | `CM Sign` |
 | `NEXT_PUBLIC_BRAND_WEBSITE_URL` | vazio (oculta links de divulgação) |
 | `NEXT_PUBLIC_BRAND_LOGO_URL` / `NEXT_PUBLIC_BRAND_LOGO_ICON_URL` | logo e ícone do pacote `@documenso/assets` |
 | `NEXT_PUBLIC_BRAND_PRIMARY_HSL` / `NEXT_PUBLIC_BRAND_PRIMARY_FOREGROUND_HSL` | amarelo `#F4CC15` / azul-marinho `#1C2444` |
@@ -98,4 +96,4 @@ O CM Sign é um fork do [Documenso](https://github.com/documenso/documenso). As 
 
 Este projeto é distribuído sob a [GNU Affero General Public License v3](LICENSE) (AGPLv3), a mesma licença do Documenso. O código em `packages/ee` segue a [licença própria do Documenso](packages/ee/LICENSE) e não é usado nas personalizações do CM Sign.
 
-Baseado no Documenso © Documenso, Inc. Personalizações © CM Solar & Engenharia.
+Baseado no Documenso © Documenso, Inc. Personalizações © CM Sign.
