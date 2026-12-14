@@ -26,8 +26,8 @@ const LANGUAGE_LABELS: Record<string, string> = {
 };
 
 const DEFAULT_COLORS = {
-  primary: '#a2e771',
-  primaryForeground: '#162c07',
+  primary: '#f4cc15',
+  primaryForeground: '#1c2444',
   background: '#ffffff',
   foreground: '#0f172a',
 };

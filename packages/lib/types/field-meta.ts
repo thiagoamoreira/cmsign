@@ -17,6 +17,13 @@ export const FIELD_MAX_LETTER_SPACING = 100;
 export const DEFAULT_FIELD_FONT_SIZE = 12;
 export const DEFAULT_HANDWRITING_INITIALS_FONT_SIZE = 18;
 
+/**
+ * Initials render in handwriting unless the sender picked sans-serif. Fields
+ * created before the font option existed have no `fontFamily` and must keep
+ * rendering in handwriting, which is how CM Sign has always shown them.
+ */
+export const DEFAULT_INITIALS_FONT_FAMILY = 'handwriting';
+
 export const DEFAULT_SIGNATURE_OVERFLOW_MODE = 'auto';
 export const DEFAULT_DATE_OVERFLOW_MODE = 'auto';
 export const DEFAULT_EMAIL_OVERFLOW_MODE = 'auto';
@@ -60,7 +67,7 @@ export const resolveFieldFontSize = (fieldMeta?: GenericTextFieldTypeMetas | nul
     return fieldMeta.fontSize;
   }
 
-  if (fieldMeta?.type === 'initials' && fieldMeta.fontFamily === 'handwriting') {
+  if (fieldMeta?.type === 'initials' && resolveInitialsFontFamily(fieldMeta) === 'handwriting') {
     return DEFAULT_HANDWRITING_INITIALS_FONT_SIZE;
   }
 
@@ -109,6 +116,9 @@ export const ZInitialsFieldMeta = ZBaseFieldMeta.extend({
 });
 
 export type TInitialsFieldMeta = z.infer<typeof ZInitialsFieldMeta>;
+
+export const resolveInitialsFontFamily = (fieldMeta?: Pick<TInitialsFieldMeta, 'fontFamily'> | null) =>
+  fieldMeta?.fontFamily ?? DEFAULT_INITIALS_FONT_FAMILY;
 
 export const ZNameFieldMeta = ZBaseFieldMeta.extend({
   type: z.literal('name'),
@@ -364,8 +374,9 @@ export const FIELD_NUMBER_META_DEFAULT_VALUES: TNumberFieldMeta = {
 
 export const FIELD_INITIALS_META_DEFAULT_VALUES: TInitialsFieldMeta = {
   type: 'initials',
-  fontSize: DEFAULT_FIELD_FONT_SIZE,
+  fontSize: DEFAULT_HANDWRITING_INITIALS_FONT_SIZE,
   textAlign: 'left',
+  fontFamily: DEFAULT_INITIALS_FONT_FAMILY,
 };
 
 export const FIELD_NAME_META_DEFAULT_VALUES: TNameFieldMeta = {

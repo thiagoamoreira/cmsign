@@ -1,14 +1,16 @@
+import { FieldType } from '@prisma/client';
 import Konva from 'konva';
 
 import { getSignatureFontFamily } from '../../constants/pdf';
-import type { GenericTextFieldTypeMetas } from '../../types/field-meta';
 import {
   FIELD_DEFAULT_GENERIC_ALIGN,
   FIELD_DEFAULT_GENERIC_VERTICAL_ALIGN,
   FIELD_DEFAULT_LETTER_SPACING,
   FIELD_DEFAULT_LINE_HEIGHT,
+  type GenericTextFieldTypeMetas,
   resolveFieldFontSize,
   resolveFieldOverflowMode,
+  resolveInitialsFontFamily,
 } from '../../types/field-meta';
 import { calculateOverflowLayout } from './calculate-overflow-layout';
 import {
@@ -29,7 +31,9 @@ const upsertFieldText = (field: FieldToRender, options: RenderFieldElementOption
   const { fieldX, fieldY, fieldWidth, fieldHeight } = calculateFieldPosition(field, pageWidth, pageHeight);
 
   const fieldMeta = field.fieldMeta as GenericTextFieldTypeMetas | undefined;
-  const isHandwriting = fieldMeta?.type === 'initials' && fieldMeta.fontFamily === 'handwriting';
+  const isHandwriting =
+    field.type === FieldType.INITIALS &&
+    resolveInitialsFontFamily(fieldMeta?.type === 'initials' ? fieldMeta : null) === 'handwriting';
 
   const fieldTypeName = translations?.[field.type] || field.type;
 

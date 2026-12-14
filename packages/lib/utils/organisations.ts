@@ -2,7 +2,12 @@ import type { ORGANISATION_MEMBER_ROLE_MAP } from '@documenso/lib/constants/orga
 import type { Organisation, OrganisationGlobalSettings, Prisma } from '@prisma/client';
 import { DocumentVisibility, type OrganisationGroup, OrganisationMemberRole } from '@prisma/client';
 
-import { DEFAULT_DOCUMENT_DATE_FORMAT } from '../constants/date-formats';
+import {
+  BRAND_DEFAULT_DOCUMENT_DATE_FORMAT,
+  BRAND_DEFAULT_DOCUMENT_TIMEZONE,
+  BRAND_FALLBACK_LANGUAGE,
+} from '../constants/brand';
+import { DEFAULT_DOCUMENT_DATE_FORMAT, isValidDateFormat } from '../constants/date-formats';
 import { DEFAULT_ENVELOPE_EXPIRATION_PERIOD } from '../constants/envelope-expiration';
 import { DEFAULT_ENVELOPE_REMINDER_SETTINGS } from '../constants/envelope-reminder';
 import {
@@ -10,6 +15,7 @@ import {
   ORGANISATION_MEMBER_ROLE_HIERARCHY,
   ORGANISATION_MEMBER_ROLE_PERMISSIONS_MAP,
 } from '../constants/organisations';
+import { TIME_ZONES } from '../constants/time-zones';
 import { DEFAULT_DOCUMENT_EMAIL_SETTINGS } from '../types/document-email';
 
 export const isPersonalLayout = (organisations: Pick<Organisation, 'type'>[]) => {
@@ -117,11 +123,14 @@ export const buildOrganisationWhereQuery = ({
 };
 
 export const generateDefaultOrganisationSettings = (): Omit<OrganisationGlobalSettings, 'id' | 'organisation'> => {
+  const brandTimezone = BRAND_DEFAULT_DOCUMENT_TIMEZONE();
+  const brandDateFormat = BRAND_DEFAULT_DOCUMENT_DATE_FORMAT();
+
   return {
     documentVisibility: DocumentVisibility.EVERYONE,
-    documentLanguage: 'en',
-    documentTimezone: null, // Null means local timezone.
-    documentDateFormat: DEFAULT_DOCUMENT_DATE_FORMAT,
+    documentLanguage: BRAND_FALLBACK_LANGUAGE(),
+    documentTimezone: TIME_ZONES.includes(brandTimezone) ? brandTimezone : null, // Null means local timezone.
+    documentDateFormat: isValidDateFormat(brandDateFormat) ? brandDateFormat : DEFAULT_DOCUMENT_DATE_FORMAT,
     delegateDocumentOwnership: false,
 
     includeSenderDetails: true,

@@ -4,6 +4,7 @@ import { prisma } from '@documenso/prisma';
 import { OrganisationMemberRole, OrganisationType, Prisma, type SubscriptionClaim } from '@prisma/client';
 
 import { IS_BILLING_ENABLED } from '../../constants/app';
+import { getPersonalWorkspaceNames } from '../../constants/brand';
 import { ORGANISATION_INTERNAL_GROUPS } from '../../constants/organisations';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { INTERNAL_CLAIM_ID } from '../../types/subscription';
@@ -154,7 +155,7 @@ export const createPersonalOrganisation = async ({
   const freeSubscriptionClaim = await getSubscriptionClaim(INTERNAL_CLAIM_ID.FREE);
 
   const organisation = await createOrganisation({
-    name: 'Personal Organisation',
+    name: getPersonalWorkspaceNames().organisation,
     userId,
     url: orgUrl,
     type,
@@ -172,7 +173,7 @@ export const createPersonalOrganisation = async ({
   if (organisation) {
     await createTeam({
       userId,
-      teamName: 'Personal Team',
+      teamName: getPersonalWorkspaceNames().team,
       teamUrl: prefixedId('personal'),
       organisationId: organisation.id,
       inheritMembers,
