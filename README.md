@@ -1,251 +1,101 @@
-<img src="https://github.com/documenso/documenso/assets/13398220/a643571f-0239-46a6-a73e-6bef38d1228b" alt="Documenso Logo">
+<p align="center">
+  <img src="packages/assets/logo.png" alt="CM Sign" width="420">
+</p>
 
-<p align="center" style="margin-top: 20px">
-  <p align="center">
-  The Open Source DocuSign Alternative.
+<p align="center">
+  Assinatura eletrônica de documentos com validade jurídica, trilha de auditoria e certificado digital.
   <br>
-    <a href="https://documenso.com"><strong>Learn more »</strong></a>
-    <br />
-    <br />
-    <a href="https://documen.so/discord">Discord</a>
-    ·
-    <a href="https://documenso.com">Website</a>
-    ·
-    <a href="https://docs.documenso.com">Documentation</a>
-    ·
-    <a href="https://github.com/documenso/documenso/issues">Issues</a>
-    ·
-    <a href="https://documen.so/live">Upcoming Releases</a>
-    ·
-    <a href="https://documen.so/roadmap">Roadmap</a>
-  </p>
+  Desenvolvido pela <strong>CM Solar & Engenharia</strong>.
 </p>
 
-<p align="center">
-   <a href="https://documen.so/discord"><img src="https://img.shields.io/badge/Discord-documen.so/discord-%235865F2" alt="Join Documenso on Discord"></a>
-   <a href="https://github.com/documenso/documenso/stargazers"><img src="https://img.shields.io/github/stars/documenso/documenso" alt="Github Stars"></a>
-   <a href="https://github.com/documenso/documenso/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPLv3-purple" alt="License"></a>
-   <a href="https://github.com/documenso/documenso/pulse"><img src="https://img.shields.io/github/commit-activity/m/documenso/documenso" alt="Commits-per-month"></a>
-   <a href="https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/documenso/documenso">
-   <img alt="open in devcontainer" src="https://img.shields.io/static/v1?label=Dev%20Containers&message=Enabled&color=blue&logo=visualstudiocode" />
-   </a>
-   <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg" alt="Contributor Covenant"></a>
-</p>
+## Sobre o CM Sign
 
-<div align="center">
-  <img src="https://github.com/documenso/documenso/assets/13398220/d96ed533-6f34-4a97-be9b-442bdb189c69" style="width: 80%;" />
-</div>
+O CM Sign é a plataforma de assinatura eletrônica da CM Solar & Engenharia. Ele permite enviar contratos e documentos para assinatura, acompanhar cada etapa e guardar a prova de quem assinou, quando e de onde.
 
-## About Documenso
+Principais recursos:
 
-Signing documents digitally should be fast and easy and should be the best practice for every document signed worldwide. This is technically quite easy today, but it also introduces a new party to every signature: The signing tool providers. While this is not a problem in itself, it should make us think about how we want these providers of trust to work. Documenso aims to be the world's most trusted document-signing tool. This trust is built by empowering you to self-host Documenso and review how it works under the hood.
+- Envio de documentos para um ou vários signatários, com ordem de assinatura, aprovadores e cópias
+- Modelos reutilizáveis e links diretos de assinatura
+- Assinatura desenhada, digitada ou enviada como imagem, com rubrica manuscrita
+- Certificado de assinatura e log de auditoria anexados ao PDF, com assinatura digital (PKCS#12)
+- Lembretes, prazos de assinatura e notificações por e-mail
+- Organizações, equipes, pastas, webhooks e API
+- Interface e e-mails em português do Brasil
+- Marca configurável por variáveis de ambiente (white-label)
 
-Join us in creating the next generation of open trust infrastructure.
+Em desenvolvimento: validação de identidade do signatário por documento com foto + selfie.
 
-## Recognition
+## Marca configurável
 
-<p align="center">
-  <a href="https://www.producthunt.com/posts/documenso?utm_source=badge-top-post-badge&utm_medium=badge&utm_souce=badge-documenso" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=395047&theme=light&period=daily" alt="Documenso - The&#0032;open&#0032;source&#0032;DocuSign&#0032;alternative | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-  <a href="https://www.producthunt.com/posts/documenso?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-documenso" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=395047&theme=light" alt="Documenso - The&#0032;Open&#0032;Source&#0032;DocuSign&#0032;Alternative&#0046; | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-</p>
+Nome, logo, cores e padrões regionais são definidos por variáveis de ambiente, sem recompilar a aplicação. Veja a seção `[[BRANDING]]` do [.env.example](.env.example).
 
-## Community and Next Steps 🎯
+| Variável | Padrão |
+| --- | --- |
+| `NEXT_PUBLIC_BRAND_NAME` | `CM Sign` |
+| `NEXT_PUBLIC_BRAND_COMPANY_NAME` | `CM Solar & Engenharia` |
+| `NEXT_PUBLIC_BRAND_WEBSITE_URL` | vazio (oculta links de divulgação) |
+| `NEXT_PUBLIC_BRAND_LOGO_URL` / `NEXT_PUBLIC_BRAND_LOGO_ICON_URL` | logo e ícone do pacote `@documenso/assets` |
+| `NEXT_PUBLIC_BRAND_PRIMARY_HSL` / `NEXT_PUBLIC_BRAND_PRIMARY_FOREGROUND_HSL` | amarelo `#F4CC15` / azul-marinho `#1C2444` |
+| `NEXT_PUBLIC_DEFAULT_LANGUAGE` | `pt-BR` (`auto` detecta pelo navegador) |
+| `NEXT_PUBLIC_CERTIFICATE_DATE_FORMAT` | `dd/MM/yyyy HH:mm:ss (ZZZZ)` |
+| `NEXT_PUBLIC_DEFAULT_DOCUMENT_TIMEZONE` | `America/Sao_Paulo` |
+| `NEXT_PUBLIC_DEFAULT_DOCUMENT_DATE_FORMAT` | `dd/MM/yyyy HH:mm` |
 
-- Try Documenso by self-hosting it or signing up at [documenso.com](https://documenso.com).
-- Tell us what you think in the [Discussions](https://github.com/documenso/documenso/discussions).
-- Join the [Discord server](https://documen.so/discord) for any questions and getting to know other community members.
-- ⭐ the repository to help us raise awareness.
-- Open detailed [issues](https://github.com/documenso/documenso/issues) to report bugs or propose features.
+## Tecnologias
 
-## Contributing
+- [TypeScript](https://www.typescriptlang.org/), [React Router](https://reactrouter.com/) e [Hono](https://hono.dev/)
+- [Prisma](https://www.prisma.io/) com PostgreSQL
+- [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/) e [Radix](https://www.radix-ui.com/)
+- [tRPC](https://trpc.io/), [React Email](https://react.email/) e [Lingui](https://lingui.dev/)
+- Assinatura digital dos PDFs com certificado PKCS#12 (`packages/signing`)
 
-> **Note**: We no longer accept external pull requests, aside from a small group of trusted contributors we reach out to directly. The best way to contribute is through detailed issues. Read [Why We're Pausing External Pull Requests](https://documenso.com/blog/why-we-re-pausing-external-pull-requests) for the reasoning.
+## Desenvolvimento local
 
-- Documenso stays open source. You can read, audit, run, and fork the code.
-- To report issues or propose changes, see our [contribution guide](https://github.com/documenso/documenso/blob/main/CONTRIBUTING.md).
+Requisitos: Node.js 24+, npm 11+, Docker e Docker Compose.
 
-## Contact us
+1. Clone o repositório:
 
-Contact us if you are interested in our Enterprise plan for large organizations that need extra flexibility and control.
+   ```sh
+   git clone https://github.com/thiagoamoreira/cmsign.git
+   cd cmsign
+   ```
 
-<a href="https://cal.com/timurercan/enterprise-customers?utm_source=banner&utm_campaign=oss"><img alt="Book us with Cal.com" src="https://cal.com/book-with-cal-dark.svg" /></a>
+2. Crie o arquivo de ambiente: `cp .env.example .env`
+3. Suba o banco e o servidor de e-mail de testes: `npm run dx`
+4. Inicie a aplicação: `npm run dev`
 
-## Tech Stack
+Endereços:
 
-<p align="left">
-  <a href="https://www.typescriptlang.org"><img src="https://shields.io/badge/TypeScript-3178C6?logo=TypeScript&logoColor=FFF&style=flat-square" alt="TypeScript"></a>
-  <a href="https://prisma.io"><img width="122" height="20" src="http://made-with.prisma.io/indigo.svg" alt="Made with Prisma" /></a>
-  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/tailwindcss-0F172A?&logo=tailwindcss" alt="Tailwind CSS"></a>
-  <a href=""><img src="" alt=""></a>
-  <a href=""><img src="" alt=""></a>
-  <a href=""><img src="" alt=""></a>
-  <a href=""><img src="" alt=""></a>
-  <a href=""><img src="" alt=""></a>
-</p>
+- Aplicação: http://localhost:3000
+- Caixa de e-mails de teste (Inbucket): http://localhost:9000
+- Banco de dados: `localhost:54320`
 
-- [TypeScript](https://www.typescriptlang.org/) - Language
-- [React Router v7](https://reactrouter.com/) - Framework
-- [Hono](https://hono.dev/) - Server
-- [Prisma](https://www.prisma.io/) - ORM
-- [Tailwind CSS](https://tailwindcss.com/) - CSS
-- [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/) - Component Library
-- [react-email](https://react.email/) - Email Templates
-- [Lingui](https://lingui.dev/) - Internationalization
-- [tRPC](https://trpc.io/) - API
-- [@libpdf/core](https://www.npmjs.com/package/@libpdf/core) - PDF Signatures
-- [pdf.js](https://mozilla.github.io/pdf.js/) - Viewing PDFs
-- [@cantoo/pdf-lib](https://github.com/cantoo-scribe/pdf-lib) - PDF manipulation
-- [Stripe](https://stripe.com/) - Payments
-- [Biome](https://biomejs.dev/) - Linting & Formatting
-- [Playwright](https://playwright.dev/) - E2E Testing
+Comandos úteis:
 
-<!-- - Support for [opensignpdf (requires Java on server)](https://github.com/open-pdf-sign) is currently planned. -->
-
-## Local Development
-
-### Requirements
-
-To run Documenso locally, you will need
-
-- Node.js (v24 or above)
-- Postgres SQL Database
-- Docker (optional)
-
-### Developer Quickstart
-
-> **Note**: This is a quickstart for developers. It assumes that you have both [docker](https://docs.docker.com/get-docker/) and [docker-compose](https://docs.docker.com/compose/) installed on your machine.
-
-Want to get up and running quickly? Follow these steps:
-
-1. [Fork this repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks) to your GitHub account.
-
-After forking the repository, clone it to your local device by using the following command:
-
-```sh
-git clone https://github.com/<your-username>/documenso
-```
-
-2. Set up your `.env` file using the recommendations in the `.env.example` file. Alternatively, just run `cp .env.example .env` to get started with our handpicked defaults.
-
-3. Run `npm run dx` in the root directory
-
-   - This will spin up a postgres database and inbucket mailserver in a docker container.
-
-4. Run `npm run dev` in the root directory
-
-5. Want it even faster? Just use
-
-```sh
-npm run d
-```
-
-#### Access Points for Your Application
-
-1. **App** - http://localhost:3000
-2. **Incoming Mail Access** - http://localhost:9000
-3. **Database Connection Details**
-
-   - **Port**: 54320
-   - **Connection**: Use your favorite database client to connect using the provided port.
-
-## Developer Setup
-
-### Manual Setup
-
-Follow the [manual setup guide](https://docs.documenso.com/docs/developers/local-development/manual) to configure Documenso on your local machine.
-
-### Run in Gitpod
-
-- Click below to launch a ready-to-use Gitpod workspace in your browser.
-
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/documenso/documenso)
-
-### Run in DevContainer
-
-We support DevContainers for VSCode. [Click here to get started.](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/documenso/documenso)
-
-### Video walkthrough
-
-If you're a visual learner and prefer to watch a video walkthrough of setting up Documenso locally, check out this video:
-
-[![Watch the video](https://img.youtube.com/vi/Y0ppIQrEnZs/hqdefault.jpg)](https://youtu.be/Y0ppIQrEnZs)
+- `npm run typecheck -w @documenso/remix`: checagem de tipos do app
+- `npm run lint` / `npm run format`: lint e formatação
+- `npm run translate`: extrai e compila as traduções (`packages/lib/translations`)
 
 ## Docker
 
-We provide official Docker images on [DockerHub](https://hub.docker.com/r/documenso/documenso) and [GitHub Container Registry](https://ghcr.io/documenso/documenso).
+A imagem é gerada a partir do [Dockerfile](docker/Dockerfile):
 
-For setup instructions, see the [Docker Deployment](https://docs.documenso.com/docs/self-hosting/deployment/docker) and [Docker Compose](https://docs.documenso.com/docs/self-hosting/deployment/docker-compose) guides.
-
-## Self Hosting
-
-We support a variety of deployment methods including Docker, Docker Compose, Railway, Kubernetes, and manual deployment.
-
-For full instructions, requirements, and configuration details, see the [Self Hosting documentation](https://docs.documenso.com/docs/self-hosting).
-
-### One-Click Deploys
-
-> [!NOTE]
-> Want to see another provider listed here? Please [open a provider request](https://github.com/documenso/documenso/issues/new?template=deploy-provider-request.yml) instead of a PR so the community can signal interest. PRs adding deploy badges without a prior issue will be closed.
-
-<table>
-  <tr>
-    <td align="center" width="200">
-      <a href="https://railway.com/deploy/DjrRRX?referralCode=EZR3s0&utm_medium=integration&utm_source=template&utm_campaign=generic">
-        <img src="https://railway.com/button.svg" alt="Deploy on Railway" height="40" />
-      </a>
-    </td>
-    <td align="center" width="200">
-      <a href="https://render.com/deploy?repo=https://github.com/documenso/documenso">
-        <img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="40" />
-      </a>
-    </td>
-    <td align="center" width="200">
-      <a href="https://app.koyeb.com/deploy?type=git&repository=github.com/documenso/documenso&branch=main&name=documenso-app&builder=dockerfile&dockerfile=/docker/Dockerfile">
-        <img src="https://www.koyeb.com/static/images/deploy/button.svg" alt="Deploy to Koyeb" height="40" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="200">
-      <a href="https://elest.io/open-source/documenso">
-        <img src="https://elest.io/images/logos/deploy-to-elestio-btn.png" alt="Deploy on Elestio" height="40" />
-      </a>
-    </td>
-    <td align="center" width="200"></td>
-    <td align="center" width="200"></td>
-  </tr>
-</table>
-
-## Security
-
-If you believe you have found a security vulnerability in Documenso, please report it through our [Security Policy](https://github.com/documenso/documenso/security/policy). We prioritize private reports via [GitHub Security Advisories](https://github.com/documenso/documenso/security/advisories/new). See [SECURITY.md](./SECURITY.md) for scope and details.
-
-## Troubleshooting
-
-For troubleshooting self-hosted deployments, see the [Troubleshooting guide](https://docs.documenso.com/docs/self-hosting/maintenance/troubleshooting) and [Tips & Common Pitfalls](https://docs.documenso.com/docs/self-hosting/getting-started/tips).
-
-### I'm not receiving any emails when using the developer quickstart.
-
-When using the developer quickstart, an [Inbucket](https://inbucket.org/) server will be spun up in a docker container that will store all outgoing emails locally for you to view.
-
-The Web UI can be found at http://localhost:9000, while the SMTP port will be on localhost:2500.
-
-### I can't see environment variables in my package scripts.
-
-Wrap your package script with the `with:env` script like such:
-
-```
-npm run with:env -- npm run myscript
+```sh
+docker build -f docker/Dockerfile -t cmsign:latest .
 ```
 
-The same can be done when using `npx` for one of the bin scripts:
+Para produção, configure no `.env` ao menos a URL pública (`NEXT_PUBLIC_WEBAPP_URL`), o banco (`NEXT_PRIVATE_DATABASE_URL`), o SMTP, o armazenamento dos arquivos (S3/MinIO) e o certificado de assinatura (`NEXT_PRIVATE_SIGNING_LOCAL_FILE_PATH`).
 
-```
-npm run with:env -- npx myscript
-```
+## Atualizações do upstream
 
-This will load environment variables from your `.env` and `.env.local` files.
+O CM Sign é um fork do [Documenso](https://github.com/documenso/documenso). As personalizações foram feitas para facilitar a incorporação de novas versões:
 
-## Repo Activity
+- A marca é aplicada aos catálogos de tradução no carregamento (`packages/lib/utils/brand-messages.ts`), sem alterar os textos-fonte.
+- Os valores de marca ficam centralizados em `packages/lib/constants/brand.ts`.
+- Identificadores técnicos (cabeçalhos `X-Documenso-*`, nomes de pacotes `@documenso/*`) foram mantidos por compatibilidade.
 
-![Repository Activity](https://repobeats.axiom.co/api/embed/622a2e9aa709696f7226304b5b7178a5741b3868.svg)
+## Licença
+
+Este projeto é distribuído sob a [GNU Affero General Public License v3](LICENSE) (AGPLv3), a mesma licença do Documenso. O código em `packages/ee` segue a [licença própria do Documenso](packages/ee/LICENSE) e não é usado nas personalizações do CM Sign.
+
+Baseado no Documenso © Documenso, Inc. Personalizações © CM Solar & Engenharia.
