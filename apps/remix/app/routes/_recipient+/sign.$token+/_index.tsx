@@ -9,6 +9,7 @@ import { readCscServiceSessionFromRequest } from '@documenso/ee/server-only/sign
 import { EnvelopeRenderProvider } from '@documenso/lib/client-only/providers/envelope-render-provider';
 import { useOptionalSession } from '@documenso/lib/client-only/providers/session';
 import { IS_INSTANCE_CSC_MODE } from '@documenso/lib/constants/app';
+import { BRAND_WEBSITE_URL } from '@documenso/lib/constants/brand';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { loadRecipientBrandingByTeamId } from '@documenso/lib/server-only/branding/load-recipient-branding';
 import { getDocumentAndSenderByToken } from '@documenso/lib/server-only/document/get-document-by-token';
@@ -476,15 +477,17 @@ const SigningPageV1 = ({ data }: { data: Awaited<ReturnType<typeof handleV1Loade
               <Trans>Go Back Home</Trans>
             </Link>
           ) : (
-            <p className="mt-36 text-muted-foreground/60 text-sm">
-              <Trans>
-                Want to send slick signing links like this one?{' '}
-                <Link to="https://documenso.com" className="text-documenso-700 hover:text-documenso-600">
-                  Check out Documenso
-                </Link>
-                .
-              </Trans>
-            </p>
+            BRAND_WEBSITE_URL() && (
+              <p className="mt-36 text-muted-foreground/60 text-sm">
+                <Trans>
+                  Want to send slick signing links like this one?{' '}
+                  <Link to={BRAND_WEBSITE_URL()} className="text-documenso-700 hover:text-documenso-600">
+                    Check out Documenso
+                  </Link>
+                  .
+                </Trans>
+              </p>
+            )
           )}
         </div>
       </div>
@@ -576,15 +579,17 @@ const SigningPageV2 = ({ data }: { data: Awaited<ReturnType<typeof handleV2Loade
               <Trans>Go Back Home</Trans>
             </Link>
           ) : (
-            <p className="mt-36 text-muted-foreground/60 text-sm">
-              <Trans>
-                Want to send slick signing links like this one?{' '}
-                <Link to="https://documenso.com" className="text-documenso-700 hover:text-documenso-600">
-                  Check out Documenso
-                </Link>
-                .
-              </Trans>
-            </p>
+            BRAND_WEBSITE_URL() && (
+              <p className="mt-36 text-muted-foreground/60 text-sm">
+                <Trans>
+                  Want to send slick signing links like this one?{' '}
+                  <Link to={BRAND_WEBSITE_URL()} className="text-documenso-700 hover:text-documenso-600">
+                    Check out Documenso
+                  </Link>
+                  .
+                </Trans>
+              </p>
+            )
           )}
         </div>
       </div>

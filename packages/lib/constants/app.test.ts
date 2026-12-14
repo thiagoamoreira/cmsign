@@ -7,16 +7,16 @@ describe('NEXT_PRIVATE_SIGNING_REASON', () => {
     vi.unstubAllEnvs();
   });
 
-  it('defaults to the Documenso signing reason', () => {
+  it('defaults to the brand signing reason', () => {
     vi.stubEnv('NEXT_PRIVATE_SIGNING_REASON', undefined);
 
-    expect(NEXT_PRIVATE_SIGNING_REASON()).toBe('Signed by Documenso');
+    expect(NEXT_PRIVATE_SIGNING_REASON()).toBe('Assinado via CM Sign');
   });
 
   it('uses the default for an empty signing reason', () => {
     vi.stubEnv('NEXT_PRIVATE_SIGNING_REASON', '');
 
-    expect(NEXT_PRIVATE_SIGNING_REASON()).toBe('Signed by Documenso');
+    expect(NEXT_PRIVATE_SIGNING_REASON()).toBe('Assinado via CM Sign');
   });
 
   it('uses the configured signing reason verbatim', () => {

@@ -2,6 +2,7 @@ import { getOptionalSession } from '@documenso/auth/server/lib/utils/get-session
 import { useAnalytics } from '@documenso/lib/client-only/hooks/use-analytics';
 import { SessionProvider } from '@documenso/lib/client-only/providers/session';
 import { getBasePath } from '@documenso/lib/constants/app';
+import { getBrandThemeCss } from '@documenso/lib/constants/brand';
 import { APP_I18N_OPTIONS, type SupportedLanguageCodes } from '@documenso/lib/constants/i18n';
 import { createPublicEnv } from '@documenso/lib/utils/env';
 import { extractLocaleData } from '@documenso/lib/utils/i18n';
@@ -126,6 +127,8 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
 
   const basePath = data.basePath ?? '';
 
+  const brandThemeCss = getBrandThemeCss();
+
   // Recipient routes (signing pages) put `documenso-branded` on <body> so the
   // <style> block from `RecipientBranding` applies to BOTH the main tree and
   // any portaled content (Radix dialogs/popovers/dropdowns mount outside the
@@ -160,6 +163,8 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
             }}
           />
         )}
+
+        {brandThemeCss && <style nonce={nonce(cspNonce)} dangerouslySetInnerHTML={{ __html: brandThemeCss }} />}
 
         {/* Fix: https://stackoverflow.com/questions/21147149/flash-of-unstyled-content-fouc-in-firefox-only-is-ff-slow-renderer */}
         <script nonce={nonce(cspNonce)}>0</script>

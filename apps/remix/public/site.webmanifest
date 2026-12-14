@@ -1,19 +1,11 @@
 {
-  "name": "Documenso",
-  "short_name": "Documenso",
+  "name": "CM Sign",
+  "short_name": "CM Sign",
   "icons": [
-    {
-      "src": "./android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png"}
   ],
-  "theme_color": "#A2E771",
+  "theme_color": "#F4CC15",
   "background_color": "#FFFFFF",
   "display": "standalone"
 }

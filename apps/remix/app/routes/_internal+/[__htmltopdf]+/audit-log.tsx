@@ -1,3 +1,4 @@
+import { BRAND_CERTIFICATE_DATE_FORMAT } from '@documenso/lib/constants/brand';
 import { DOCUMENT_STATUS } from '@documenso/lib/constants/document';
 import { APP_I18N_OPTIONS, ZSupportedLanguageCodeSchema } from '@documenso/lib/constants/i18n';
 import { RECIPIENT_ROLES_DESCRIPTION } from '@documenso/lib/constants/recipient-roles';
@@ -13,11 +14,9 @@ import { useLingui } from '@lingui/react';
 import { EnvelopeType } from '@prisma/client';
 import { DateTime } from 'luxon';
 import { redirect } from 'react-router';
-
 import appStylesheet from '~/app.css?url';
 import { BrandingLogo } from '~/components/general/branding-logo';
 import { InternalAuditLogTable } from '~/components/tables/internal-audit-log-table';
-
 import type { Route } from './+types/audit-log';
 import auditLogStylesheet from './audit-log.print.css?url';
 
@@ -146,7 +145,7 @@ export default function AuditLog({ loaderData }: Route.ComponentProps) {
             <span className="mt-1 block">
               {DateTime.fromJSDate(document.createdAt)
                 .setLocale(APP_I18N_OPTIONS.defaultLocale)
-                .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')}
+                .toFormat(BRAND_CERTIFICATE_DATE_FORMAT())}
             </span>
           </p>
 
@@ -156,7 +155,7 @@ export default function AuditLog({ loaderData }: Route.ComponentProps) {
             <span className="mt-1 block">
               {DateTime.fromJSDate(document.updatedAt)
                 .setLocale(APP_I18N_OPTIONS.defaultLocale)
-                .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')}
+                .toFormat(BRAND_CERTIFICATE_DATE_FORMAT())}
             </span>
           </p>
 

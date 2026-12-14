@@ -1,9 +1,10 @@
 import type { I18n, MessageDescriptor } from '@lingui/core';
 import { i18n } from '@lingui/core';
 import type { MacroMessageDescriptor } from '@lingui/core/macro';
-
+import { BRAND_DEFAULT_LANGUAGE } from '../constants/brand';
 import type { I18nLocaleData, SupportedLanguageCodes } from '../constants/i18n';
 import { APP_I18N_OPTIONS } from '../constants/i18n';
+import { applyBrandToMessages } from './brand-messages';
 import { env } from './env';
 
 export async function getTranslations(locale: string) {
@@ -11,7 +12,7 @@ export async function getTranslations(locale: string) {
 
   const { messages } = await import(`../translations/${locale}/web.${extension}`);
 
-  return messages;
+  return applyBrandToMessages(messages);
 }
 
 export async function dynamicActivate(locale: string) {
@@ -45,6 +46,15 @@ type ExtractLocaleDataOptions = {
  */
 export const extractLocaleData = ({ headers }: ExtractLocaleDataOptions): I18nLocaleData => {
   const headerLocales = (headers.get('accept-language') ?? '').split(',');
+
+  const brandLanguage = BRAND_DEFAULT_LANGUAGE();
+
+  if (brandLanguage !== 'auto') {
+    return {
+      lang: brandLanguage,
+      locales: headerLocales,
+    };
+  }
 
   const unknownLanguages = headerLocales
     .map((locale) => parseLanguageFromLocale(locale))

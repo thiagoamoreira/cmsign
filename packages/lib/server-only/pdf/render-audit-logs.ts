@@ -13,7 +13,7 @@ import type { DateTimeFormatOptions } from 'luxon';
 import { DateTime } from 'luxon';
 import { match, P } from 'ts-pattern';
 import { UAParser } from 'ua-parser-js';
-
+import { BRAND_CERTIFICATE_DATE_FORMAT } from '../../constants/brand';
 import { DOCUMENT_STATUS } from '../../constants/document';
 import { APP_I18N_OPTIONS } from '../../constants/i18n';
 import { RECIPIENT_ROLES_DESCRIPTION } from '../../constants/recipient-roles';
@@ -242,14 +242,14 @@ const renderOverviewCard = (options: RenderOverviewCardOptions) => {
     label: i18n._(msg`Created At`),
     text: DateTime.fromJSDate(envelope.createdAt)
       .setLocale(APP_I18N_OPTIONS.defaultLocale)
-      .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)'),
+      .toFormat(BRAND_CERTIFICATE_DATE_FORMAT()),
     width: columnWidth,
   });
   const lastUpdatedLabel = renderOverviewCardLabels({
     label: i18n._(msg`Last Updated`),
     text: DateTime.fromJSDate(envelope.updatedAt)
       .setLocale(APP_I18N_OPTIONS.defaultLocale)
-      .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)'),
+      .toFormat(BRAND_CERTIFICATE_DATE_FORMAT()),
     width: columnWidth,
     groupX: columnWidth + columnSpacing,
   });

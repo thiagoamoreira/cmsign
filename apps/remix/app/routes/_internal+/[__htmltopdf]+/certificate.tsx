@@ -1,4 +1,5 @@
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
+import { BRAND_CERTIFICATE_DATE_FORMAT } from '@documenso/lib/constants/brand';
 import { APP_I18N_OPTIONS, ZSupportedLanguageCodeSchema } from '@documenso/lib/constants/i18n';
 import { RECIPIENT_ROLE_SIGNING_REASONS, RECIPIENT_ROLES_DESCRIPTION } from '@documenso/lib/constants/recipient-roles';
 import { unsafeGetEntireEnvelope } from '@documenso/lib/server-only/admin/get-entire-document';
@@ -21,9 +22,7 @@ import { prop, sortBy } from 'remeda';
 import { match } from 'ts-pattern';
 import { UAParser } from 'ua-parser-js';
 import { renderSVG } from 'uqr';
-
 import { BrandingLogo } from '~/components/general/branding-logo';
-
 import type { Route } from './+types/certificate';
 
 const FRIENDLY_SIGNING_REASONS = {
@@ -305,11 +304,11 @@ export default function SigningCertificate({ loaderData }: Route.ComponentProps)
                             {logs.EMAIL_SENT[0]
                               ? DateTime.fromJSDate(logs.EMAIL_SENT[0].createdAt)
                                   .setLocale(APP_I18N_OPTIONS.defaultLocale)
-                                  .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+                                  .toFormat(BRAND_CERTIFICATE_DATE_FORMAT())
                               : logs.DOCUMENT_SENT[0]
                                 ? DateTime.fromJSDate(logs.DOCUMENT_SENT[0].createdAt)
                                     .setLocale(APP_I18N_OPTIONS.defaultLocale)
-                                    .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+                                    .toFormat(BRAND_CERTIFICATE_DATE_FORMAT())
                                 : _(msg`Unknown`)}
                           </span>
                         </p>
@@ -320,7 +319,7 @@ export default function SigningCertificate({ loaderData }: Route.ComponentProps)
                             {logs.DOCUMENT_OPENED[0]
                               ? DateTime.fromJSDate(logs.DOCUMENT_OPENED[0].createdAt)
                                   .setLocale(APP_I18N_OPTIONS.defaultLocale)
-                                  .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+                                  .toFormat(BRAND_CERTIFICATE_DATE_FORMAT())
                               : _(msg`Unknown`)}
                           </span>
                         </p>
@@ -332,7 +331,7 @@ export default function SigningCertificate({ loaderData }: Route.ComponentProps)
                               {logs.DOCUMENT_RECIPIENT_REJECTED[0]
                                 ? DateTime.fromJSDate(logs.DOCUMENT_RECIPIENT_REJECTED[0].createdAt)
                                     .setLocale(APP_I18N_OPTIONS.defaultLocale)
-                                    .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+                                    .toFormat(BRAND_CERTIFICATE_DATE_FORMAT())
                                 : _(msg`Unknown`)}
                             </span>
                           </p>
@@ -343,7 +342,7 @@ export default function SigningCertificate({ loaderData }: Route.ComponentProps)
                               {logs.DOCUMENT_RECIPIENT_COMPLETED[0]
                                 ? DateTime.fromJSDate(logs.DOCUMENT_RECIPIENT_COMPLETED[0].createdAt)
                                     .setLocale(APP_I18N_OPTIONS.defaultLocale)
-                                    .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+                                    .toFormat(BRAND_CERTIFICATE_DATE_FORMAT())
                                 : _(msg`Unknown`)}
                             </span>
                           </p>

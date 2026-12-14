@@ -4,6 +4,7 @@ import {
   FIELD_DEFAULT_GENERIC_ALIGN,
   type TInitialsFieldMeta as InitialsFieldMeta,
   resolveFieldFontSize,
+  resolveInitialsFontFamily,
   ZInitialsFieldMeta,
 } from '@documenso/lib/types/field-meta';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@documenso/ui/primitives/form/form';
@@ -43,7 +44,7 @@ export const EditorFieldInitialsForm = ({
     defaultValues: {
       fontSize: resolveFieldFontSize(value),
       textAlign: value.textAlign ?? FIELD_DEFAULT_GENERIC_ALIGN,
-      fontFamily: value.fontFamily ?? 'sans-serif',
+      fontFamily: resolveInitialsFontFamily(value),
     },
   });
 

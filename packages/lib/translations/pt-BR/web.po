@@ -1916,7 +1916,7 @@ msgstr "Um administrador excluiu seu documento \"{documentName}\"."
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "An administrator has created a Documenso account for you."
-msgstr ""
+msgstr "Um administrador criou uma conta Documenso para você."
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "An electronic signature provided by you on our platform, achieved through clicking through to a document and entering your name, or any other electronic signing method we provide, is legally binding. It carries the same weight and enforceability as a manual signature written with ink on paper."
@@ -2141,11 +2141,11 @@ msgstr "Ocorreu um erro. Por favor, tente novamente mais tarde."
 
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
 msgid "An organisation has exceeded their fair use limits"
-msgstr ""
+msgstr "Uma organização excedeu os limites de uso justo"
 
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
 msgid "An organisation is nearing their fair use limits"
-msgstr ""
+msgstr "Uma organização está se aproximando dos limites de uso justo"
 
 #: apps/remix/app/routes/_unauthenticated+/organisation.sso.confirmation.$token.tsx
 msgid "An organisation wants to create an account for you. Please review the details below."
@@ -2308,7 +2308,7 @@ msgstr ""
 #: packages/email/templates/organisation-limit-alert.tsx
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
 msgid "Approaching Your Plan Limits"
-msgstr ""
+msgstr "Chegando perto dos limites do seu plano"
 
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
@@ -4493,11 +4493,11 @@ msgstr "Dispositivo"
 
 #: packages/email/template-components/template-footer.tsx
 msgid "Did not expect this email? <0>Click here to report the sender</0>. Never sign a document you don't recognize or weren't expecting."
-msgstr ""
+msgstr "Não esperava este e-mail? <0>Clique aqui para denunciar o remetente</0>. Nunca assine um documento que você não reconhece ou não estava esperando."
 
 #: packages/email/templates/reset-password.tsx
 msgid "Didn't request a password change? We are here to help you secure your account, just <0>contact us</0>."
-msgstr ""
+msgstr "Não solicitou a alteração de senha? Estamos aqui para ajudar a proteger sua conta, basta <0>entrar em contato</0>."
 
 #: apps/remix/app/components/general/template/template-direct-link-badge.tsx
 #: apps/remix/app/components/tables/templates-table.tsx
@@ -6892,7 +6892,7 @@ msgstr "Ei, eu sou o Timur"
 
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Hi {recipientName},"
-msgstr ""
+msgstr "Olá {recipientName},"
 
 #: packages/email/templates/bulk-send-complete.tsx
 msgid "Hi {userName},"
@@ -7057,7 +7057,7 @@ msgstr ""
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "If you didn't expect this account or have any questions, please <0>contact support</0>."
-msgstr ""
+msgstr "Se você não esperava esta conta ou tem dúvidas, por favor <0>entre em contato com o suporte</0>."
 
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "If you didn't request this verification code, you can safely ignore this email."
@@ -7073,7 +7073,7 @@ msgstr "Se você não encontrar o link de confirmação em sua caixa de entrada,
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "If you expect to need higher limits, please contact support at {SUPPORT_EMAIL} and we will review your account."
-msgstr ""
+msgstr "Se você precisar de limites maiores, entre em contato com o suporte em {SUPPORT_EMAIL} e analisaremos sua conta."
 
 #: packages/email/templates/organisation-limits-updated.tsx
 msgid "If you have any questions, please contact support at {SUPPORT_EMAIL}."
@@ -8836,7 +8836,7 @@ msgstr "Organização"
 
 #: packages/lib/server-only/organisation/delete-organisation-email.ts
 msgid "Organisation \"{organisationName}\" has been deleted"
-msgstr ""
+msgstr "A organização \"{organisationName}\" foi excluída"
 
 #: packages/lib/constants/organisations-translations.ts
 msgid "Organisation Admin"
@@ -8921,7 +8921,7 @@ msgstr "Organização não encontrada"
 #: packages/email/templates/organisation-limit-alert.tsx
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
 msgid "Organisation Review Required"
-msgstr ""
+msgstr "Análise da organização necessária"
 
 #: apps/remix/app/components/dialogs/organisation-group-create-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
@@ -9403,7 +9403,7 @@ msgstr ""
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Please contact support at {SUPPORT_EMAIL} and we will review your account."
-msgstr ""
+msgstr "Entre em contato com o suporte em {SUPPORT_EMAIL} e analisaremos sua conta."
 
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "Please contact support if you would like to revert this action."
@@ -10151,7 +10151,7 @@ msgstr ""
 
 #: packages/email/templates/document-reminder.tsx
 msgid "Reminder to {action} {documentName}"
-msgstr ""
+msgstr "Lembrete para {action} {documentName}"
 
 #. placeholder {0}: envelope.documentMeta.subject
 #: packages/lib/jobs/definitions/internal/process-signing-reminder.handler.ts
@@ -10168,12 +10168,12 @@ msgstr "Lembrete: {0} convidou você para {recipientActionVerb} um documento"
 #. placeholder {0}: _(actionVerb).toLowerCase()
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Reminder: Please {0} your document<0/>\"{documentName}\""
-msgstr ""
+msgstr "Lembrete: por favor, {0} seu documento<0/>\"{documentName}\""
 
 #. placeholder {0}: envelope.title
 #: packages/lib/jobs/definitions/internal/process-signing-reminder.handler.ts
 msgid "Reminder: Please {recipientActionVerb} the document \"{0}\""
-msgstr ""
+msgstr "Lembrete: por favor, {recipientActionVerb} o documento \"{0}\""
 
 #: packages/lib/server-only/document/resend-document.ts
 msgid "Reminder: Please {recipientActionVerb} this document"
@@ -11167,7 +11167,7 @@ msgstr "Definir uma senha"
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "Set Password"
-msgstr ""
+msgstr "Definir senha"
 
 #: apps/remix/app/components/embed/authoring/configure-document-view.tsx
 msgid "Set up your document properties and recipient information"
@@ -11179,7 +11179,7 @@ msgstr "Configure as propriedades do seu modelo e informações do destinatário
 
 #: packages/email/templates/admin-user-created.tsx
 msgid "Set your password for Documenso"
-msgstr ""
+msgstr "Defina sua senha no Documenso"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
@@ -11332,7 +11332,7 @@ msgstr "Assinar Documento"
 
 #: apps/remix/app/routes/_recipient+/_layout.tsx
 msgid "Sign Document - Documenso"
-msgstr ""
+msgstr "Assinar Documento - Documenso"
 
 #: apps/remix/app/components/embed/multisign/multi-sign-document-list.tsx
 msgid "Sign Documents"
@@ -11610,11 +11610,11 @@ msgstr ""
 #. placeholder {1}: envelope.title
 #: packages/lib/jobs/definitions/emails/send-owner-recipient-expired-email.handler.ts
 msgid "Signing window expired for \"{0}\" on \"{1}\""
-msgstr ""
+msgstr "Prazo de assinatura expirado para \"{0}\" em \"{1}\""
 
 #: packages/email/template-components/template-recipient-expired.tsx
 msgid "Signing window expired for \"{displayName}\" on \"{documentName}\""
-msgstr ""
+msgstr "Prazo de assinatura expirado para \"{displayName}\" em \"{documentName}\""
 
 #. placeholder {0}: data.recipientName || data.recipientEmail
 #: packages/lib/utils/document-audit-logs.ts
@@ -12759,11 +12759,11 @@ msgstr "Ocorreram os seguintes erros:"
 
 #: packages/email/templates/organisation-delete.tsx
 msgid "The following organisation has been deleted by an administrator. You and your members will no longer be able to access this organisation, its teams, or its associated data."
-msgstr ""
+msgstr "A organização a seguir foi excluída por um administrador. Você e seus membros não poderão mais acessar esta organização, suas equipes ou os dados associados."
 
 #: packages/email/templates/organisation-delete.tsx
 msgid "The following organisation has been deleted. You and your members will no longer be able to access this organisation, its teams, or its associated data."
-msgstr ""
+msgstr "A organização a seguir foi excluída. Você e seus membros não poderão mais acessar esta organização, suas equipes ou os dados associados."
 
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 msgid "The following recipients require an email address:"
@@ -12931,11 +12931,11 @@ msgstr ""
 
 #: packages/email/templates/recipient-expired.tsx
 msgid "The signing window for \"{recipientName}\" on document \"{documentName}\" has expired."
-msgstr ""
+msgstr "O prazo de assinatura de \"{recipientName}\" no documento \"{documentName}\" expirou."
 
 #: packages/email/template-components/template-recipient-expired.tsx
 msgid "The signing window for {displayName} on document \"{documentName}\" has expired. You can resend the document to extend their deadline or cancel the document."
-msgstr ""
+msgstr "O prazo de assinatura de {displayName} no documento \"{documentName}\" expirou. Você pode reenviar o documento para estender o prazo ou cancelá-lo."
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The site banner is a message that is shown at the top of the site. It can be used to display important information to your users."
@@ -13266,7 +13266,7 @@ msgstr "Este documento foi criado usando um link direto."
 
 #: packages/email/template-components/template-footer.tsx
 msgid "This document was sent using <0>Documenso</0>."
-msgstr ""
+msgstr "Este documento foi enviado usando <0>Documenso</0>."
 
 #: apps/remix/app/components/dialogs/envelope-duplicate-dialog.tsx
 msgid "This document will be duplicated."
@@ -13616,7 +13616,7 @@ msgstr "Para obter acesso à sua conta, confirme seu endereço de e-mail clicand
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "To get started, please set your password by clicking the button below:"
-msgstr ""
+msgstr "Para começar, defina sua senha clicando no botão abaixo:"
 
 #. placeholder {0}: recipient.email
 #: apps/remix/app/components/general/document-signing/document-signing-auth-account.tsx
@@ -15219,15 +15219,15 @@ msgstr "Alteramos sua senha conforme solicitado. Agora você pode entrar com sua
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "We've noticed API activity on your account that exceeds the fair use limits of your current plan. As a precaution, new API activity has been temporarily paused pending review."
-msgstr ""
+msgstr "Detectamos atividade de API na sua conta acima dos limites de uso justo do seu plano atual. Por precaução, novas atividades de API foram temporariamente pausadas para análise."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "We've noticed document activity on your account that exceeds the fair use limits of your current plan. As a precaution, new document activity has been temporarily paused pending review."
-msgstr ""
+msgstr "Detectamos atividade de documentos na sua conta acima dos limites de uso justo do seu plano atual. Por precaução, novas atividades foram temporariamente pausadas para análise."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "We've noticed email sending activity on your account that exceeds the fair use limits of your current plan. As a precaution, new email activity has been temporarily paused pending review."
-msgstr ""
+msgstr "Detectamos envio de e-mails na sua conta acima dos limites de uso justo do seu plano atual. Por precaução, novos envios foram temporariamente pausados para análise."
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "We've sent a 6-digit verification code to your email. Please enter it below to complete the document."
@@ -15315,7 +15315,7 @@ msgstr "Bem-vindo à {organisationName}"
 
 #: packages/lib/jobs/definitions/emails/send-admin-user-created-email.handler.ts
 msgid "Welcome to Documenso"
-msgstr ""
+msgstr "Bem-vindo ao Documenso"
 
 #: packages/email/template-components/template-admin-user-created.tsx
 #: packages/email/template-components/template-confirmation-email.tsx
@@ -15639,7 +15639,7 @@ msgstr "Você também pode copiar e colar este link no seu navegador: {confirmat
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "You can also copy and paste this link into your browser: {resetPasswordLink} (link expires in 24 hours)"
-msgstr ""
+msgstr "Você também pode copiar e colar este link no seu navegador: {resetPasswordLink} (o link expira em 24 horas)"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 msgid "You can choose to enable or disable the profile for public view."
@@ -15668,7 +15668,7 @@ msgstr "Você só pode detectar campos em envelopes de rascunho"
 
 #: packages/email/templates/confirm-team-email.tsx
 msgid "You can revoke access at any time in your team settings on Documenso <0>here</0>."
-msgstr ""
+msgstr "Você pode revogar o acesso a qualquer momento nas configurações da sua equipe no Documenso <0>aqui</0>."
 
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "You can update the profile URL by updating the team URL in the general settings page."
@@ -16495,7 +16495,7 @@ msgstr "Sua organização foi criada."
 #: packages/email/templates/organisation-delete.tsx
 #: packages/email/templates/organisation-delete.tsx
 msgid "Your organisation has been deleted"
-msgstr ""
+msgstr "Sua organização foi excluída"
 
 #: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
 msgid "Your organisation has been successfully deleted."
@@ -16527,27 +16527,27 @@ msgstr ""
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is generating API requests faster than normal, so some requests are being temporarily throttled."
-msgstr ""
+msgstr "Sua organização está gerando requisições de API mais rápido que o normal, então algumas solicitações estão sendo temporariamente limitadas."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is generating documents faster than normal, so some requests are being temporarily throttled."
-msgstr ""
+msgstr "Sua organização está gerando documentos mais rápido que o normal, então algumas solicitações estão sendo temporariamente limitadas."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is generating emails faster than normal, so some requests are being temporarily throttled."
-msgstr ""
+msgstr "Sua organização está gerando e-mails mais rápido que o normal, então algumas solicitações estão sendo temporariamente limitadas."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is nearing its fair use limits for creating documents on your current plan. Once the limit is reached, new document activity will be temporarily paused."
-msgstr ""
+msgstr "Sua organização está se aproximando dos limites de uso justo para criação de documentos no plano atual. Ao atingir o limite, novas criações serão temporariamente pausadas."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is nearing its fair use limits for making API requests on your current plan. Once the limit is reached, new API activity will be temporarily paused."
-msgstr ""
+msgstr "Sua organização está se aproximando dos limites de uso justo para requisições de API no plano atual. Ao atingir o limite, novas requisições serão temporariamente pausadas."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is nearing its fair use limits for sending email on your current plan. Once the limit is reached, new email activity will be temporarily paused."
-msgstr ""
+msgstr "Sua organização está se aproximando dos limites de uso justo para envio de e-mails no plano atual. Ao atingir o limite, novos envios serão temporariamente pausados."
 
 #: packages/email/templates/organisation-limits-updated.tsx
 msgid "Your organisation limits have been updated"
