@@ -91,3 +91,30 @@ export const BRAND_LOGO_ICON_URL = () => env('NEXT_PUBLIC_BRAND_LOGO_ICON_URL') 
  */
 export const BRAND_CERTIFICATE_DATE_FORMAT = () =>
   env('NEXT_PUBLIC_CERTIFICATE_DATE_FORMAT') || 'dd/MM/yyyy HH:mm:ss (ZZZZ)';
+
+/**
+ * Document defaults applied to organisations created from now on. Existing
+ * organisations keep the settings already stored for them.
+ */
+export const BRAND_DEFAULT_DOCUMENT_TIMEZONE = () =>
+  env('NEXT_PUBLIC_DEFAULT_DOCUMENT_TIMEZONE') || 'America/Sao_Paulo';
+
+export const BRAND_DEFAULT_DOCUMENT_DATE_FORMAT = () =>
+  env('NEXT_PUBLIC_DEFAULT_DOCUMENT_DATE_FORMAT') || 'dd/MM/yyyy HH:mm';
+
+const PERSONAL_WORKSPACE_NAMES: Partial<Record<SupportedLanguageCodes, { organisation: string; team: string }>> = {
+  'pt-BR': {
+    organisation: 'Organização Pessoal',
+    team: 'Equipe Pessoal',
+  },
+};
+
+/**
+ * Names given to the personal organisation and team created at signup. They are
+ * stored as data, so they cannot go through the UI translation catalogues.
+ */
+export const getPersonalWorkspaceNames = () =>
+  PERSONAL_WORKSPACE_NAMES[BRAND_FALLBACK_LANGUAGE()] ?? {
+    organisation: 'Personal Organisation',
+    team: 'Personal Team',
+  };

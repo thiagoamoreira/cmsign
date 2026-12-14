@@ -16,10 +16,10 @@
 
     --card: 0 0% 100%;
     --card-border: 214.3 31.8% 91.4%;
-    --card-border-tint: 112 205 159;
+    --card-border-tint: 244 204 21;
     --card-foreground: 222.2 47.4% 11.2%;
 
-    --field-card: 95 74% 90%;
+    --field-card: 49 90% 90%;
     --field-card-border: 49.24 91.02% 51.96%;
     --field-card-foreground: 222.2 47.4% 11.2%;
 
@@ -49,7 +49,7 @@
 
     --gold: 47.9 95.8% 53.1%;
 
-    --recipient-green: 100 48% 55%;
+    --recipient-green: 231 35% 45%;
     --recipient-blue: 212 56% 50%;
     --recipient-purple: 266 100% 64%;
     --recipient-orange: 36 92% 54%;
@@ -82,18 +82,18 @@
     --new-white-800: 0, 0%, 90%;
     --new-white-900: 0, 0%, 100%;
 
-    /* Primary - Green */
-    --new-primary-50: 98, 73%, 97%;
-    --new-primary-100: 95, 73%, 94%;
-    --new-primary-200: 94, 70%, 87%;
-    --new-primary-300: 95, 71%, 81%;
-    --new-primary-400: 95, 71%, 74%;
-    --new-primary-500: 95, 71%, 67%;
-    --new-primary-600: 95, 71%, 54%;
-    --new-primary-700: 95, 71%, 41%;
-    --new-primary-800: 95, 71%, 27%;
-    --new-primary-900: 95, 72%, 14%;
-    --new-primary-950: 95, 72%, 7%;
+    /* Primary - CM Sign yellow */
+    --new-primary-50: 49, 73%, 97%;
+    --new-primary-100: 49, 73%, 94%;
+    --new-primary-200: 49, 70%, 87%;
+    --new-primary-300: 49, 71%, 81%;
+    --new-primary-400: 49, 71%, 74%;
+    --new-primary-500: 49, 71%, 67%;
+    --new-primary-600: 49, 71%, 54%;
+    --new-primary-700: 49, 71%, 41%;
+    --new-primary-800: 49, 71%, 27%;
+    --new-primary-900: 49, 72%, 14%;
+    --new-primary-950: 49, 72%, 7%;
 
     /* Secondary - Info */
     --new-info-50: 210, 54%, 95%;
@@ -153,7 +153,7 @@
 
     --card: 0 0% 14.9%;
     --card-border: 0 0% 27.9%;
-    --card-border-tint: 112 205 159;
+    --card-border-tint: 244 204 21;
     --card-foreground: 0 0% 95%;
 
     --widget: 0 0% 14.9%;

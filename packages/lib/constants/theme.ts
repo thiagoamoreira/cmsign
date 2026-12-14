@@ -29,7 +29,7 @@ export const DEFAULT_BRAND_COLORS = {
   card: '#ffffff', //                    0 0% 100%
   cardBorder: '#e2e8f0', //              214.3 31.8% 91.4%
   cardForeground: '#0f172a', //          222.2 47.4% 11.2%
-  fieldCard: '#e2f8d3', //               95 74% 90%
+  fieldCard: '#fcf4cf', //               49 90% 90%
   fieldCardBorder: '#f4cc15', //         49.24 91.02% 51.96%
   fieldCardForeground: '#0f172a', //     222.2 47.4% 11.2%
   widget: '#f7f7f7', //                  0 0% 97%

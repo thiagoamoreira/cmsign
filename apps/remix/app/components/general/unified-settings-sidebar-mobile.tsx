@@ -63,7 +63,7 @@ export const UnifiedSettingsSidebarMobile = ({
           const isActive = scope === activeScope;
           const accent =
             scope === 'organisation'
-              ? 'border-emerald-500 text-emerald-700 dark:text-emerald-300'
+              ? 'border-documenso-500 text-navy-700 dark:text-documenso-300'
               : scope === 'team'
                 ? 'border-blue-500 text-blue-700 dark:text-blue-300'
                 : 'border-foreground text-foreground';
