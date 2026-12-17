@@ -28,6 +28,7 @@ import type { Logger } from 'pino';
 import { aiRoute } from './api/ai/route';
 import { downloadRoute } from './api/download/download';
 import { filesRoute } from './api/files/files';
+import { identityRoute } from './api/identity/identity';
 import { type AppContext, appContext } from './context';
 import { csrfMiddleware } from './csrf-middleware';
 import { appMiddleware } from './middleware';
@@ -104,6 +105,7 @@ app.use('/api/trpc/*', csrfMiddleware);
 app.use('/api/v2/*', csrfMiddleware);
 app.use('/api/v2-beta/*', csrfMiddleware);
 app.use('/api/files/*', csrfMiddleware);
+app.use('/api/identity/*', csrfMiddleware);
 app.use('/api/ai/*', csrfMiddleware);
 
 // Embed sessions are signing-only. `/api/files` instead ignores them per route
@@ -125,6 +127,9 @@ app.route('/api/auth', auth);
 // Files route.
 app.use('/api/files/upload-pdf', fileRateLimitMiddleware);
 app.route('/api/files', filesRoute);
+
+// CM Sign identity verification.
+app.route('/api/identity', identityRoute);
 
 // AI route.
 app.use('/api/ai/*', aiRateLimitMiddleware);

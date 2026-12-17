@@ -122,6 +122,7 @@ export const getEnvelopeForDirectTemplateSigning = async ({
     match(auth)
       .with(DocumentAccessAuth.ACCOUNT, () => Boolean(userId))
       .with(DocumentAccessAuth.TWO_FACTOR_AUTH, DocumentAccessAuth.EXTERNAL_TWO_FACTOR_AUTH, () => true)
+      .with(DocumentAccessAuth.IDENTITY_SELFIE, DocumentAccessAuth.IDENTITY_FACE_MATCH, () => false) // Not supported here
       .exhaustive(),
   );
 

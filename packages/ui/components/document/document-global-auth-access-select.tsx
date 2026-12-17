@@ -1,5 +1,6 @@
 import { DOCUMENT_AUTH_TYPES } from '@documenso/lib/constants/document-auth';
 import { DocumentAccessAuth } from '@documenso/lib/types/document-auth';
+import { keepSingleIdentityAuthType } from '@documenso/lib/utils/identity-verification';
 import { MultiSelect, type Option } from '@documenso/ui/primitives/multiselect';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@documenso/ui/primitives/tooltip';
 import { msg } from '@lingui/core/macro';
@@ -54,7 +55,7 @@ export const DocumentGlobalAuthAccessSelect = ({
 
   const handleChange = (options: Option[]) => {
     const values = options.map((option) => option.value);
-    onValueChange?.(values);
+    onValueChange?.(keepSingleIdentityAuthType(value ?? [], values));
   };
 
   return (
@@ -99,6 +100,18 @@ export const DocumentGlobalAuthAccessTooltip = () => (
         <li>
           <Trans>
             <strong>Require account</strong> - The recipient must be signed in to view the document
+          </Trans>
+        </li>
+        <li>
+          <Trans>
+            <strong>Require identity verification (ID + selfie)</strong> - Before viewing the document, the recipient
+            photographs an ID document and records a live selfie
+          </Trans>
+        </li>
+        <li>
+          <Trans>
+            <strong>Require identity verification (ID + selfie + face match)</strong> - Same as above, and the selfie
+            must match the photo on the ID document
           </Trans>
         </li>
         <li>

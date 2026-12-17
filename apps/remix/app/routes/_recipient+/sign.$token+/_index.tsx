@@ -18,6 +18,7 @@ import { getEnvelopeForRecipientSigning } from '@documenso/lib/server-only/envel
 import { getEnvelopeRequiredAccessData } from '@documenso/lib/server-only/envelope/get-envelope-required-access-data';
 import { getCompletedFieldsForToken } from '@documenso/lib/server-only/field/get-completed-fields-for-token';
 import { getFieldsForToken } from '@documenso/lib/server-only/field/get-fields-for-token';
+import { getRecipientIdentityGate } from '@documenso/lib/server-only/identity-verification/get-recipient-identity-gate';
 import { getIsRecipientsTurnToSign } from '@documenso/lib/server-only/recipient/get-is-recipient-turn';
 import { getNextPendingRecipient } from '@documenso/lib/server-only/recipient/get-next-pending-recipient';
 import { getRecipientByToken } from '@documenso/lib/server-only/recipient/get-recipient-by-token';
@@ -44,6 +45,7 @@ import { CscRecipientBlockedPage } from '~/components/general/document-signing/c
 import { CscRecipientSigningInProgressPage } from '~/components/general/document-signing/csc-recipient-signing-in-progress-page';
 import { DocumentSigningAuthPageView } from '~/components/general/document-signing/document-signing-auth-page';
 import { DocumentSigningAuthProvider } from '~/components/general/document-signing/document-signing-auth-provider';
+import { DocumentSigningIdentityVerification } from '~/components/general/document-signing/document-signing-identity-verification';
 import { DocumentSigningPageViewV1 } from '~/components/general/document-signing/document-signing-page-view-v1';
 import { DocumentSigningPageViewV2 } from '~/components/general/document-signing/document-signing-page-view-v2';
 import { DocumentSigningProvider } from '~/components/general/document-signing/document-signing-provider';
@@ -123,6 +125,8 @@ const handleV1Loader = async ({ params, request }: Route.LoaderArgs) => {
     match(accesssAuth)
       .with(DocumentAccessAuth.ACCOUNT, () => user && user.email === recipient.email)
       .with(DocumentAccessAuth.TWO_FACTOR_AUTH, DocumentAccessAuth.EXTERNAL_TWO_FACTOR_AUTH, () => true) // Allow without account requirement
+      // Checked before this loader runs: the identity gate shows the verification page instead.
+      .with(DocumentAccessAuth.IDENTITY_SELFIE, DocumentAccessAuth.IDENTITY_FACE_MATCH, () => true)
       .exhaustive(),
   );
 
@@ -237,6 +241,8 @@ const handleV2Loader = async ({ params, request }: Route.LoaderArgs) => {
     match(accesssAuth)
       .with(DocumentAccessAuth.ACCOUNT, () => user && user.email === recipient.email)
       .with(DocumentAccessAuth.TWO_FACTOR_AUTH, DocumentAccessAuth.EXTERNAL_TWO_FACTOR_AUTH, () => true) // Allow without account requirement
+      // Checked before this loader runs: the identity gate shows the verification page instead.
+      .with(DocumentAccessAuth.IDENTITY_SELFIE, DocumentAccessAuth.IDENTITY_FACE_MATCH, () => true)
       .exhaustive(),
   );
 
@@ -374,6 +380,17 @@ export async function loader(loaderArgs: Route.LoaderArgs) {
     teamId: foundRecipient.envelope.teamId,
   });
 
+  // CM Sign: the recipient verifies their identity before any document data is loaded.
+  const identityGate = await getRecipientIdentityGate({ token });
+
+  if (identityGate) {
+    return superLoaderJson({
+      isSenderDisabled: false,
+      identityGate,
+      branding,
+    } as const);
+  }
+
   if (foundRecipient.envelope.internalVersion === 2) {
     const payloadV2 = await handleV2Loader(loaderArgs);
 
@@ -412,6 +429,15 @@ export default function SigningPage() {
 
   if (data.isSenderDisabled) {
     return <DocumentSigningSenderDisabledPage />;
+  }
+
+  if ('identityGate' in data) {
+    return (
+      <>
+        <RecipientBranding branding={data.branding} cspNonce={cspNonce} />
+        <DocumentSigningIdentityVerification gate={data.identityGate} />
+      </>
+    );
   }
 
   return (

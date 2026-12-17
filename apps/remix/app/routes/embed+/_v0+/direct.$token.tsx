@@ -71,6 +71,7 @@ async function handleV1Loader({ params, request }: Route.LoaderArgs) {
     match(auth)
       .with(DocumentAccessAuth.ACCOUNT, () => !!user)
       .with(DocumentAccessAuth.TWO_FACTOR_AUTH, DocumentAccessAuth.EXTERNAL_TWO_FACTOR_AUTH, () => false) // Not supported for direct links
+      .with(DocumentAccessAuth.IDENTITY_SELFIE, DocumentAccessAuth.IDENTITY_FACE_MATCH, () => false) // Not supported here
       .exhaustive(),
   );
 
@@ -203,6 +204,7 @@ async function handleV2Loader({ params, request }: Route.LoaderArgs) {
     match(accesssAuth)
       .with(DocumentAccessAuth.ACCOUNT, () => user && user.email === recipient.email)
       .with(DocumentAccessAuth.TWO_FACTOR_AUTH, DocumentAccessAuth.EXTERNAL_TWO_FACTOR_AUTH, () => false) // Not supported for direct links
+      .with(DocumentAccessAuth.IDENTITY_SELFIE, DocumentAccessAuth.IDENTITY_FACE_MATCH, () => false) // Not supported here
       .exhaustive(),
   );
 
