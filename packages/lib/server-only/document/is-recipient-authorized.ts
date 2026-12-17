@@ -9,10 +9,12 @@ import { DocumentAuth } from '../../types/document-auth';
 import type { TAuthenticationResponseJSONSchema } from '../../types/webauthn';
 import { getAuthenticatorOptions } from '../../utils/authenticator';
 import { extractDocumentAuthMethods } from '../../utils/document-auth';
+import { isIdentityAuthType } from '../../utils/identity-verification';
 import { validateTwoFactorTokenFromEmail } from '../2fa/email/validate-2fa-token-from-email';
 import { verifyTwoFactorAuthenticationToken } from '../2fa/verify-2fa-token';
 import { verifyPassword } from '../2fa/verify-password';
 import { External2FA } from '../external-2fa/external-2fa';
+import { isRecipientIdentityVerified } from '../identity-verification/assert-recipient-identity-verified';
 
 type IsRecipientAuthorizedOptions = {
   // !: Probably find a better name than 'ACCESS_2FA' if requirements change.
@@ -63,8 +65,20 @@ export const isRecipientAuthorized = async ({
     recipientAuth: recipient.authOptions,
   });
 
+  if (type === 'ACCESS' && derivedRecipientAccessAuth.some((method) => isIdentityAuthType(method))) {
+    const isIdentityVerified = await isRecipientIdentityVerified({
+      envelope: { authOptions: documentAuthOptions },
+      recipient,
+    });
+
+    if (!isIdentityVerified) {
+      return false;
+    }
+  }
+
   const authMethods: TDocumentAuth[] = match(type)
-    .with('ACCESS', () => derivedRecipientAccessAuth)
+    // Identity verification was checked above against the stored verification record.
+    .with('ACCESS', () => derivedRecipientAccessAuth.filter((method) => !isIdentityAuthType(method)))
     .with('ACCESS_2FA', () =>
       // Account access is checked separately; it cannot substitute for a required code at completion.
       derivedRecipientAccessAuth.filter(
@@ -188,6 +202,8 @@ export const isRecipientAuthorized = async ({
     .with({ type: DocumentAuth.EXPLICIT_NONE }, () => {
       return true;
     })
+    // Identity verification is never proven by a value sent with the request.
+    .with({ type: DocumentAuth.IDENTITY_SELFIE }, { type: DocumentAuth.IDENTITY_FACE_MATCH }, () => false)
     .exhaustive();
 };
 

@@ -24,6 +24,7 @@ import { match } from 'ts-pattern';
 
 import { DocumentPageViewButton } from '~/components/general/document/document-page-view-button';
 import { DocumentPageViewDropdown } from '~/components/general/document/document-page-view-dropdown';
+import { DocumentPageViewIdentityVerification } from '~/components/general/document/document-page-view-identity-verification';
 import { DocumentPageViewInformation } from '~/components/general/document/document-page-view-information';
 import { DocumentPageViewRecentActivity } from '~/components/general/document/document-page-view-recent-activity';
 import { DocumentPageViewRecipients } from '~/components/general/document/document-page-view-recipients';
@@ -255,6 +256,9 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
 
             {/* Recipients section. */}
             <DocumentPageViewRecipients envelope={envelope} documentRootPath={documentRootPath} />
+
+            {/* CM Sign identity verification section. */}
+            <DocumentPageViewIdentityVerification envelopeId={envelope.id} />
 
             {/* Recent activity section. */}
             <DocumentPageViewRecentActivity

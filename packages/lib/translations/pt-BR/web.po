@@ -703,6 +703,11 @@ msgstr "{user} adicionou um destinatário"
 msgid "{user} approved the document"
 msgstr "{user} aprovou o documento"
 
+#. placeholder {0}: data.recipientName
+#: packages/lib/utils/document-audit-logs.ts
+msgid "{user} approved the identity of {0} manually"
+msgstr "{user} aprovou manualmente a identidade de {0}"
+
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} authenticated with the signing provider"
 msgstr "{user} se autenticou com o provedor de assinatura"
@@ -740,6 +745,10 @@ msgstr "{user} excluiu um item de envelope com o título {0}"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} deleted the document"
 msgstr "{user} excluiu o documento"
+
+#: packages/lib/utils/document-audit-logs.ts
+msgid "{user} failed an identity verification attempt"
+msgstr "{user} não passou em uma tentativa de verificação de identidade"
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} failed to validate a 2FA token for the document"
@@ -802,6 +811,11 @@ msgstr "{user} solicitou um token 2FA externo para o documento"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} resent an email to {0}"
 msgstr "{user} reenviou um e-mail para {0}"
+
+#. placeholder {0}: data.recipientName
+#: packages/lib/utils/document-audit-logs.ts
+msgid "{user} reset the identity verification attempts of {0}"
+msgstr "{user} liberou novas tentativas de verificação de identidade para {0}"
 
 #. placeholder {0}: data.recipientEmail
 #: packages/lib/utils/document-audit-logs.ts
@@ -871,6 +885,10 @@ msgstr "{user} validou um token 2FA para o documento"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} validated an external 2FA token for the document"
 msgstr "{user} validou um token 2FA externo para o documento"
+
+#: packages/lib/utils/document-audit-logs.ts
+msgid "{user} verified their identity with an ID document and selfie"
+msgstr "{user} confirmou a identidade com documento e selfie"
 
 #: packages/lib/utils/document-audit-logs.ts
 #: packages/lib/utils/document-audit-logs.ts
@@ -1060,6 +1078,14 @@ msgstr "<0>Exigir 2FA</0> - O destinatário deve ter uma conta e 2FA habilitado 
 #: packages/ui/components/document/document-global-auth-access-select.tsx
 msgid "<0>Require account</0> - The recipient must be signed in to view the document"
 msgstr "<0>Exigir conta</0> - O destinatário deve estar logado para visualizar o documento"
+
+#: packages/ui/components/document/document-global-auth-access-select.tsx
+msgid "<0>Require identity verification (ID + selfie + face match)</0> - Same as above, and the selfie must match the photo on the ID document"
+msgstr "<0>Exigir verificação de identidade (documento + selfie + comparação facial)</0> - Igual à anterior, e a selfie precisa corresponder à foto do documento"
+
+#: packages/ui/components/document/document-global-auth-access-select.tsx
+msgid "<0>Require identity verification (ID + selfie)</0> - Before viewing the document, the recipient photographs an ID document and records a live selfie"
+msgstr "<0>Exigir verificação de identidade (documento + selfie)</0> - Antes de ver o documento, o destinatário fotografa um documento com foto e faz uma selfie ao vivo"
 
 #: packages/ui/components/document/document-global-auth-action-select.tsx
 #: packages/ui/components/recipient/recipient-action-auth-select.tsx
@@ -1975,6 +2001,10 @@ msgstr "Todos os documentos relacionados ao processo de assinatura eletrônica s
 msgid "All email domains have been synced successfully"
 msgstr "Todos os domínios de e-mail foram sincronizados com sucesso"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "All good?"
+msgstr "Tudo certo?"
+
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "All inserted signatures will be voided"
 msgstr "Todas as assinaturas inseridas serão anuladas"
@@ -2032,6 +2062,10 @@ msgstr "Permitir que todos os membros da organização acessem esta equipe"
 #: packages/email/templates/confirm-team-email.tsx
 msgid "Allow document recipients to reply directly to this email address"
 msgstr "Permitir que os destinatários do documento respondam diretamente a este endereço de e-mail"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Allow new attempts"
+msgstr "Liberar novas tentativas"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Allow Personal Organisations"
@@ -2538,6 +2572,10 @@ msgstr "Aprovar"
 msgid "Approve Document"
 msgstr "Aprovar Documento"
 
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Approve manually"
+msgstr "Aprovar manualmente"
+
 #: apps/remix/app/components/general/document/document-page-view-recipients.tsx
 msgid "Approved"
 msgstr "Aprovado"
@@ -2546,6 +2584,10 @@ msgstr "Aprovado"
 msgctxt "Recipient role actioned"
 msgid "Approved"
 msgstr "Aprovado"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Approved manually"
+msgstr "Aprovado manualmente"
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 msgid "Approver"
@@ -2705,6 +2747,10 @@ msgstr "Anexo removido com sucesso."
 msgid "Attachments"
 msgstr "Anexos"
 
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Attempt {attempt}"
+msgstr "Tentativa {attempt}"
+
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Attempts sealing the document again, useful for after a code change has occurred to resolve an erroneous document."
 msgstr "Tenta selar o documento novamente, útil após uma alteração de código ter ocorrido para resolver um documento com erro."
@@ -2769,12 +2815,17 @@ msgstr "Aguardando confirmação de e-mail"
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/direct-template/direct-template-signing-form.tsx
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 msgid "Back"
 msgstr "Voltar"
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "Back home"
 msgstr "Voltar ao início"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Back of the document"
+msgstr "Verso do documento"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Background"
@@ -2814,6 +2865,11 @@ msgstr "Cor de fundo base."
 msgid "Base text colour."
 msgstr "Cor de texto base."
 
+#. placeholder {0}: gate.documentTitle
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Before you can view and sign \"{0}\", we need to confirm your identity. It takes about 2 minutes."
+msgstr "Para ver e assinar \"{0}\", precisamos confirmar sua identidade. Leva cerca de 2 minutos."
+
 #: packages/email/template-components/template-confirmation-email.tsx
 msgid "Before you get started, please confirm your email address by clicking the button below:"
 msgstr "Antes de começar, confirme seu endereço de e-mail clicando no botão abaixo:"
@@ -2844,6 +2900,7 @@ msgstr "Bloqueie cadastros de domínios de e-mail adicionais, além da lista int
 msgid "Block the event"
 msgstr "Bloquear o evento"
 
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Blocked"
 msgstr "Bloqueado"
@@ -3027,6 +3084,14 @@ msgstr "Ao continuar, você concorda com {0}."
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "By using the electronic signature feature, you are consenting to conduct transactions and receive disclosures electronically. You acknowledge that your electronic signature on documents is binding and that you accept the terms outlined in the documents you are signing."
 msgstr "Ao usar o recurso de assinatura eletrônica, você consente em realizar transações e receber divulgações eletronicamente. Você reconhece que sua assinatura eletrônica em documentos é vinculativa e que aceita os termos descritos nos documentos que está assinando."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Camera access was blocked. Allow the camera in your browser settings and try again."
+msgstr "O acesso à câmera foi bloqueado. Libere a câmera nas configurações do navegador e tente de novo."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Camera access was blocked. Allow the camera in your browser settings, or use the button below."
+msgstr "O acesso à câmera foi bloqueado. Libere a câmera nas configurações do navegador ou use o botão abaixo."
 
 #: packages/ui/components/recipient/recipient-role-select.tsx
 msgid "Can prepare"
@@ -3279,6 +3344,10 @@ msgstr "Gráficos"
 #: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 msgid "Check that the ID is correct and has not been deleted."
 msgstr "Verifique se o ID está correto e não foi excluído."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Check the photos before sending."
+msgstr "Confira as fotos antes de enviar."
 
 #: apps/remix/app/components/forms/password-setup-request-button.tsx
 #: apps/remix/app/components/forms/password-setup-request.tsx
@@ -4726,6 +4795,10 @@ msgstr "Exclua sua conta e todo o seu conteúdo, incluindo documentos concluído
 msgid "Deleted"
 msgstr "Excluído"
 
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Deleted after the retention period"
+msgstr "Apagada após o prazo de retenção"
+
 #: apps/remix/app/components/tables/admin-tags-table.tsx
 msgid "Deleted user or rule"
 msgstr "Usuário ou regra excluído"
@@ -5044,6 +5117,10 @@ msgstr "Documento já assinado"
 msgid "Document Approved"
 msgstr "Documento Aprovado"
 
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Document back"
+msgstr "Verso do documento"
+
 #: apps/remix/app/components/dialogs/envelope-cancel-dialog.tsx
 #: apps/remix/app/components/general/document/document-status.tsx
 #: apps/remix/app/utils/toast-error-messages.ts
@@ -5178,6 +5255,10 @@ msgstr "ID externo do documento atualizado"
 #: apps/remix/app/components/general/document/document-certificate-qr-view.tsx
 msgid "Document found in your account"
 msgstr "Documento encontrado em sua conta"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Document front"
+msgstr "Frente do documento"
 
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "Document hidden"
@@ -7050,6 +7131,10 @@ msgstr "Pasta atualizada com sucesso"
 msgid "Folders"
 msgstr "Pastas"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Follow the instructions"
+msgstr "Siga as instruções"
+
 #: apps/remix/app/components/forms/editor/editor-field-initials-form.tsx
 msgid "Font Family"
 msgstr "Família da fonte"
@@ -7144,6 +7229,14 @@ msgstr "Endereço do remetente"
 msgid "From name"
 msgstr "Nome do remetente"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Front"
+msgstr "Frente"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Front of the document"
+msgstr "Frente do documento"
+
 #: apps/remix/app/components/embed/embed-direct-template-client-page.tsx
 #: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
 #: apps/remix/app/components/embed/multisign/multi-sign-document-signing-view.tsx
@@ -7185,6 +7278,14 @@ msgstr "Gerar Links"
 #: packages/lib/constants/i18n.ts
 msgid "German"
 msgstr "Alemão"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Get ready…"
+msgstr "Prepare-se…"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Get ready… {count}"
+msgstr "Prepare-se… {count}"
 
 #: apps/remix/app/components/general/settings-upsell/sso-portal-upsell.tsx
 msgid "Give your members a dedicated single sign-on portal. The SSO portal is available on the Enterprise plan."
@@ -7436,9 +7537,17 @@ msgstr "Olá {userName},"
 msgid "Hi {userName}, you need to enter a verification code to complete the document \"{documentTitle}\"."
 msgstr "Olá {userName}, você precisa inserir um código de verificação para completar o documento \"{documentTitle}\"."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Hi, {firstName}!"
+msgstr "Olá, {firstName}!"
+
 #: packages/email/templates/reset-password.tsx
 msgid "Hi, {userName} <0>({userEmail})</0>"
 msgstr "Olá, {userName} <0>({userEmail})</0>"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Hi!"
+msgstr "Olá!"
 
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
@@ -7541,6 +7650,11 @@ msgstr "Sou obrigado a receber uma cópia deste documento"
 msgid "I am the owner of this document"
 msgstr "Eu sou o proprietário deste documento"
 
+#. placeholder {0}: gate.controllerName
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "I authorize {0} to collect and store photos of my ID document and my face to confirm my identity for this signature. The photos are kept in restricted storage, outside the document, and are only used if this signature is disputed (LGPD, Law 13.709/2018)."
+msgstr "Autorizo {0} a coletar e guardar fotos do meu documento e do meu rosto para confirmar minha identidade nesta assinatura. As fotos ficam guardadas em local restrito, fora do documento, e só são usadas em caso de contestação desta assinatura (LGPD, Lei 13.709/2018)."
+
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
 msgid "I understand that I am providing my credentials to a 3rd party service configured by this organisation"
 msgstr "Entendo que estou fornecendo minhas credenciais a um serviço de terceiros configurado por esta organização"
@@ -7551,6 +7665,14 @@ msgstr "Entendo que estou fornecendo minhas credenciais a um serviço de terceir
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 msgid "ID"
 msgstr "ID"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "ID + selfie"
+msgstr "Documento + selfie"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "ID + selfie + face match"
+msgstr "Documento + selfie + comparação facial"
 
 #: apps/remix/app/components/tables/admin-claims-table.tsx
 msgid "ID copied to clipboard"
@@ -7563,6 +7685,46 @@ msgstr "Identificando campos de entrada"
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Identifying recipients"
 msgstr "Identificando destinatários"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Identity confirmed"
+msgstr "Identidade confirmada"
+
+#. placeholder {0}: reviewed?.name || reviewed?.email
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Identity photos of {0}"
+msgstr "Fotos de identidade de {0}"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+#: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
+#: packages/lib/server-only/pdf/generate-certificate-pdf.ts
+msgid "Identity verification"
+msgstr "Verificação de identidade"
+
+#. placeholder {0}: data.recipientName
+#: packages/lib/utils/document-audit-logs.ts
+msgid "Identity verification attempts of {0} were reset"
+msgstr "Novas tentativas de verificação de identidade liberadas para {0}"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Identity verification unavailable"
+msgstr "Verificação de identidade indisponível"
+
+#: packages/lib/utils/identity-certificate.ts
+msgid "Identity verification: ID document and live selfie"
+msgstr "Verificação de identidade: documento e selfie ao vivo"
+
+#: packages/lib/utils/identity-certificate.ts
+msgid "Identity verification: ID document and selfie"
+msgstr "Verificação de identidade: documento e selfie"
+
+#: packages/lib/utils/identity-certificate.ts
+msgid "Identity verification: ID document and selfie, approved manually by the sender"
+msgstr "Verificação de identidade: documento e selfie, aprovada manualmente pelo remetente"
+
+#: packages/lib/utils/identity-certificate.ts
+msgid "Identity verification: ID document, live selfie and face match ({percentage}%)"
+msgstr "Verificação de identidade: documento, selfie ao vivo e comparação facial ({percentage}%)"
 
 #: apps/remix/app/components/general/admin-rules/admin-rule-definition-fields.tsx
 msgid "If"
@@ -7961,6 +8123,10 @@ msgstr "é menor que"
 msgid "is less than or equal to"
 msgstr "é menor ou igual a"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Is the photo sharp?"
+msgstr "A foto ficou nítida?"
+
 #: packages/lib/constants/admin-rules-translations.ts
 msgid "is true"
 msgstr "é verdadeiro"
@@ -8357,6 +8523,14 @@ msgstr "Entrar"
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.webhooks._index.tsx
 msgid "Logs"
 msgstr "Logs"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Look at the camera"
+msgstr "Olhe para a câmera"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Look at the camera, with your face inside the circle."
+msgstr "Olhe para a câmera, com o rosto dentro do círculo."
 
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 msgid "Looking for form fields"
@@ -8819,6 +8993,10 @@ msgstr "Múltiplos métodos de acesso podem ser selecionados."
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
 msgid "Must use HTTPS and respond within 5 seconds."
 msgstr "Deve usar HTTPS e responder em até 5 segundos."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "My document has no back"
+msgstr "Meu documento não tem verso"
 
 #: apps/remix/app/components/dialogs/folder-create-dialog.tsx
 msgid "My Folder"
@@ -9347,6 +9525,18 @@ msgstr "Notificações"
 msgid "Notify the organisation about limit changes"
 msgstr "Notificar a organização sobre alterações de limite"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Now smile, looking at the camera."
+msgstr "Agora sorria, olhando para a câmera."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Now the back, also inside the frame."
+msgstr "Agora o verso, também dentro da moldura."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Now, your face"
+msgstr "Agora, seu rosto"
+
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-number-field.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx
@@ -9511,6 +9701,10 @@ msgstr "Abrir menu"
 #: apps/remix/app/components/general/stack-avatars-with-tooltip.tsx
 msgid "Opened"
 msgstr "Aberto"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Opening the document…"
+msgstr "Abrindo o documento…"
 
 #: apps/remix/app/components/general/admin-rules/admin-rule-condition-fields.tsx
 msgid "Operator"
@@ -9992,6 +10186,12 @@ msgstr "Documento PDF"
 msgid "Pending"
 msgstr "Pendente"
 
+#. placeholder {0}: item.attempts
+#. placeholder {1}: item.maxAttempts
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Pending ({0}/{1})"
+msgstr "Pendente ({0}/{1})"
+
 #: packages/email/templates/document-pending.tsx
 msgid "Pending Document"
 msgstr "Documento Pendente"
@@ -10083,6 +10283,10 @@ msgstr "Fixar"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 msgid "Place and configure form fields in the document"
 msgstr "Posicione e configure os campos do formulário no documento"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Place the ID document inside the frame, well lit and without glare."
+msgstr "Posicione o documento dentro da moldura, bem iluminado e sem reflexo."
 
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
@@ -10176,6 +10380,10 @@ msgstr "Entre em contato com o suporte em {SUPPORT_EMAIL} e analisaremos sua con
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "Please contact support if you would like to revert this action."
 msgstr "Por favor, entre em contato com o suporte se desejar reverter esta ação."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Please contact the person who sent you the document so they can review your photos."
+msgstr "Fale com quem enviou o documento para que essa pessoa confira suas fotos."
 
 #: apps/remix/app/components/embed/multisign/multi-sign-document-list.tsx
 msgid "Please contact the site owner for further assistance."
@@ -10417,6 +10625,10 @@ msgstr "Cor da ação primária."
 msgid "Primary Foreground"
 msgstr "Primeiro plano primário"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Privacy policy"
+msgstr "Política de privacidade"
+
 #: apps/remix/app/components/forms/signup.tsx
 #: apps/remix/app/components/general/public-legal-links.tsx
 msgid "Privacy Policy"
@@ -10536,6 +10748,10 @@ msgstr "Configurações de Radio"
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/radio-field.tsx
 msgid "Radio values"
 msgstr "Valores de Radio"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Raise your chin, looking up"
+msgstr "Levante o queixo, olhando para cima"
 
 #: packages/lib/constants/admin-rules-translations.ts
 msgid "ran"
@@ -10697,6 +10913,10 @@ msgid "Recipient expired email"
 msgstr "E-mail de expiração do destinatário"
 
 #: packages/lib/utils/document-audit-logs.ts
+msgid "Recipient failed an identity verification attempt"
+msgstr "Destinatário não passou em uma tentativa de verificação de identidade"
+
+#: packages/lib/utils/document-audit-logs.ts
 msgid "Recipient failed to validate a 2FA token for the document"
 msgstr "O destinatário falhou ao validar um token 2FA para o documento"
 
@@ -10774,6 +10994,10 @@ msgstr "O destinatário validou um token 2FA para o documento"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "Recipient validated an external 2FA token for the document"
 msgstr "O destinatário validou um token de 2FA externo para o documento"
+
+#: packages/lib/utils/document-audit-logs.ts
+msgid "Recipient verified their identity with an ID document and selfie"
+msgstr "Destinatário confirmou a identidade com documento e selfie"
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "Recipient viewed the document"
@@ -11172,6 +11396,14 @@ msgstr "Exigir conta"
 #: packages/lib/constants/document-auth.ts
 msgid "Require external 2FA"
 msgstr "Exigir 2FA externo"
+
+#: packages/lib/constants/document-auth.ts
+msgid "Require identity verification (ID + selfie + face match)"
+msgstr "Exigir verificação de identidade (documento + selfie + comparação facial)"
+
+#: packages/lib/constants/document-auth.ts
+msgid "Require identity verification (ID + selfie)"
+msgstr "Exigir verificação de identidade (documento + selfie)"
 
 #: packages/lib/constants/document-auth.ts
 msgid "Require passkey"
@@ -11987,6 +12219,18 @@ msgstr "Os modelos selecionados serão excluídos permanentemente"
 msgid "Selector"
 msgstr "Seletor"
 
+#. placeholder {0}: index + 1
+#. placeholder {0}: kind.replace('selfie_', '')
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Selfie {0}"
+msgstr "Selfie {0}"
+
+#. placeholder {0}: stage.index + 1
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Selfie {0} of {SELFIE_COUNT}"
+msgstr "Selfie {0} de {SELFIE_COUNT}"
+
 #: apps/remix/app/components/dialogs/email-transport-send-test-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-test-dialog.tsx
@@ -12045,6 +12289,10 @@ msgstr "Enviar envelope"
 msgid "Send first reminder after"
 msgstr "Enviar primeiro lembrete após"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Send for verification"
+msgstr "Enviar para verificação"
+
 #: packages/ui/components/document/document-email-checkboxes.tsx
 msgid "Send recipient expired email to the owner"
 msgstr "Enviar e-mail de expiração do destinatário ao proprietário"
@@ -12090,6 +12338,10 @@ msgstr "Conta do remetente desativada"
 #: apps/remix/app/routes/_recipient+/report.$token.tsx
 msgid "Sender reported"
 msgstr "Remetente denunciado"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Sending and checking your photos…"
+msgstr "Enviando e conferindo suas fotos…"
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Sending blocked"
@@ -12712,8 +12964,10 @@ msgstr "Alguns signatários não receberam um campo de assinatura. Por favor, at
 #: apps/remix/app/components/general/direct-template/direct-template-signing-auth-page.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-account.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-page.tsx
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 #: apps/remix/app/components/general/document/document-audit-log-download-button.tsx
 #: apps/remix/app/components/general/document/document-certificate-download-button.tsx
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 #: apps/remix/app/components/general/organisations/organisation-billing-portal-button.tsx
 #: apps/remix/app/components/general/organisations/organisation-invitations.tsx
@@ -12880,6 +13134,15 @@ msgstr "Espanhol"
 msgid "SSO"
 msgstr "SSO"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Start"
+msgstr "Começar"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Start over"
+msgstr "Recomeçar"
+
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Starting sign in..."
 msgstr "Iniciando login..."
@@ -12914,6 +13177,10 @@ msgstr "Status"
 #: apps/remix/app/components/general/analytics/analytics-status-breakdown-card.tsx
 msgid "Status breakdown"
 msgstr "Detalhamento por status"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Stay in a well-lit place, alone, with your face inside the circle and without sunglasses or a cap."
+msgstr "Fique em um lugar bem iluminado, sozinho(a), com o rosto dentro do círculo e sem óculos escuros ou boné."
 
 #. placeholder {0}: currentStepData.order
 #. placeholder {1}: envelopeEditorSteps.length
@@ -13188,6 +13455,14 @@ msgstr "Tags desta organização. Somente administradores podem vê-las."
 #: apps/remix/app/components/general/admin-tags-section.tsx
 msgid "Tags on this user. Only admins can see them."
 msgstr "Tags deste usuário. Somente administradores podem vê-las."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Take another"
+msgstr "Tirar outra"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Take photo"
+msgstr "Tirar foto"
 
 #: apps/remix/app/components/dialogs/admin-swap-subscription-dialog.tsx
 msgid "Target Organisation"
@@ -13672,6 +13947,10 @@ msgstr "O CSV excede o tamanho máximo de arquivo."
 msgid "The CSV is missing the following required columns. Please download the template CSV for the correct format."
 msgstr "O CSV não tem as seguintes colunas obrigatórias. Baixe o CSV do modelo para ver o formato correto."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "The data and the photo on the document must be readable, without glare."
+msgstr "Os dados e a foto do documento precisam estar legíveis, sem reflexo."
+
 #: apps/remix/app/components/forms/email-preferences-form.tsx
 msgid "The default email to use when sending emails to recipients"
 msgstr "O e-mail padrão a ser usado ao enviar e-mails para destinatários"
@@ -13871,6 +14150,15 @@ msgstr "Os seguintes signatários estão sem campos de assinatura:"
 msgid "The following team has been deleted. You will no longer be able to access this team and its documents"
 msgstr "A seguinte equipe foi excluída. Você não poderá mais acessar esta equipe e seus documentos"
 
+#. placeholder {0}: data.recipientName
+#: packages/lib/utils/document-audit-logs.ts
+msgid "The identity of {0} was approved manually"
+msgstr "A identidade de {0} foi aprovada manualmente"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "The identity verification could not be updated. Please try again."
+msgstr "Não foi possível atualizar a verificação de identidade. Tente de novo."
+
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "The image could not be loaded. Please try again."
 msgstr "Não foi possível carregar a imagem. Tente novamente."
@@ -13934,6 +14222,10 @@ msgstr "A página que você está procurando foi movida, removida, renomeada ou 
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
 msgid "The part before the @ symbol (e.g., \"support\" for support@{0})"
 msgstr "A parte antes do símbolo @ (por exemplo, \"suporte\" para suporte@{0})"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "The photos are stored outside the document. Their SHA-256 fingerprints are recorded in the audit log."
+msgstr "As fotos ficam guardadas fora do documento. As impressões digitais SHA-256 delas estão registradas no log de auditoria."
 
 #: apps/remix/app/components/forms/editor/editor-field-checkbox-form.tsx
 msgid "The preselected values will be ignored unless they meet the validation criteria."
@@ -14139,6 +14431,14 @@ msgstr "O usuário que você está procurando pode ter sido removido, renomeado 
 #: apps/remix/app/components/dialogs/admin-user-reset-two-factor-dialog.tsx
 msgid "The user's two factor authentication has been reset successfully."
 msgstr "A autenticação de dois fatores do usuário foi redefinida com sucesso."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "The verification expired. Please start the selfie again."
+msgstr "A verificação expirou. Comece a selfie de novo."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "The verification service is unavailable right now. Please try again in a few minutes."
+msgstr "O serviço de verificação está indisponível no momento. Tente de novo em alguns minutos."
 
 #: apps/remix/app/components/dialogs/webhook-delete-dialog.tsx
 msgid "The webhook has been successfully deleted."
@@ -14420,6 +14720,10 @@ msgstr "Este documento está usando inserção de campo legada, recomendamos usa
 msgid "This document requires a qualified electronic signature. Sign in with your signing provider to continue."
 msgstr "Este documento exige uma assinatura eletrônica qualificada. Entre com seu provedor de assinatura para continuar."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "This document requires face matching, which is not available right now. Please contact the person who sent you the document."
+msgstr "Este documento exige comparação facial, que não está disponível no momento. Fale com quem enviou o documento."
+
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-complete-dialog.tsx
 msgid "This document was already signed and no further action was taken."
 msgstr "Este documento já foi assinado e nenhuma outra ação foi realizada."
@@ -14516,6 +14820,10 @@ msgstr "Este ID de grupo é usado por campos de outro tipo ou destinatário"
 #: apps/remix/app/components/embed/authoring/embed-authoring-error.tsx
 msgid "This ID cannot be opened in this editor."
 msgstr "Este ID não pode ser aberto neste editor."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "This image could not be read. Please try another photo."
+msgstr "Não foi possível ler esta imagem. Tente outra foto."
 
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 msgid "This image could not be read. Use a PNG, JPEG or WebP file."
@@ -15016,6 +15324,8 @@ msgstr "Tente um período maior."
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 #: apps/remix/app/components/embed/embed-csc-authentication-required.tsx
 #: apps/remix/app/components/general/document-signing/csc-recipient-blocked-page.tsx
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Try again"
@@ -15024,6 +15334,18 @@ msgstr "Tente novamente"
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
 msgstr "Ative a detecção por IA para encontrar automaticamente destinatários e campos nos seus documentos. Os provedores de IA não retêm seus dados para treinamento."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Turn your face slightly to the side."
+msgstr "Vire o rosto levemente para o lado."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Turn your face to your left"
+msgstr "Vire o rosto para a sua esquerda"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Turn your face to your right"
+msgstr "Vire o rosto para a sua direita"
 
 #: packages/lib/constants/admin-rules-translations.ts
 msgid "Turns on the \"disable emails\" claim flag for the document's organisation, so it sends no signing or notification emails."
@@ -15632,6 +15954,14 @@ msgstr "Usar Modelo"
 msgid "Use template name"
 msgstr "Usar nome do modelo"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Use the device camera"
+msgstr "Usar a câmera do aparelho"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Use this photo"
+msgstr "Usar esta foto"
+
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Use uploaded file name"
 msgstr "Usar nome do arquivo enviado"
@@ -15753,6 +16083,19 @@ msgstr "E-mail de Verificação Enviado"
 #: apps/remix/app/components/general/verify-email-banner.tsx
 msgid "Verification email sent successfully."
 msgstr "E-mail de verificação enviado com sucesso."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Verification paused"
+msgstr "Verificação pausada"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Verified"
+msgstr "Verificado"
+
+#. placeholder {0}: i18n.date(item.verifiedAt, DateTime.DATETIME_SHORT)
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Verified on {0}"
+msgstr "Verificado em {0}"
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Verify & Complete"
@@ -15952,6 +16295,10 @@ msgstr "Ver modelo da organização"
 msgid "View owner"
 msgstr "Visualizar proprietário"
 
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "View photos"
+msgstr "Ver fotos"
+
 #: packages/email/template-components/template-document-self-signed.tsx
 msgid "View plans"
 msgstr "Visualizar planos"
@@ -16081,9 +16428,33 @@ msgstr "Não conseguimos remover esta passkey no momento. Por favor, tente novam
 msgid "We are unable to update this passkey at the moment. Please try again later."
 msgstr "Não conseguimos atualizar esta passkey no momento. Por favor, tente novamente mais tarde."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not confirm that the selfie matches the photo on the document. Try again with more light and the document photo clearly visible."
+msgstr "Não conseguimos confirmar que a selfie é da mesma pessoa da foto do documento. Tente de novo com mais luz e a foto do documento bem visível."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not confirm the face movements. Do each movement calmly, in good light, with only you in the picture."
+msgstr "Não conseguimos confirmar os movimentos do rosto. Faça cada movimento com calma, com boa luz e só você na imagem."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not confirm your identity"
+msgstr "Não foi possível confirmar sua identidade"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not confirm your identity after several attempts."
+msgstr "Não conseguimos confirmar sua identidade depois de várias tentativas."
+
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
 msgid "We could not delete the endpoint. Please try again later."
 msgstr "Não foi possível excluir o endpoint. Tente novamente mais tarde."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not open the camera."
+msgstr "Não conseguimos abrir a câmera."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not open the camera. You can use your device camera with the button below."
+msgstr "Não conseguimos abrir a câmera. Você pode usar a câmera do aparelho pelo botão abaixo."
 
 #: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
 msgid "We could not send the test request. Please try again later."
@@ -16093,9 +16464,18 @@ msgstr "Não foi possível enviar a solicitação de teste. Tente novamente mais
 msgid "We could not send your code. Try again, or contact the sender of this document."
 msgstr "Não foi possível enviar seu código. Tente novamente ou entre em contato com o remetente deste documento."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not send your photos. Please try again."
+msgstr "Não conseguimos enviar suas fotos. Tente de novo."
+
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 msgid "We could not set up the endpoint. Please try again later."
 msgstr "Não foi possível configurar o endpoint. Tente novamente mais tarde."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not start the verification. Please try again."
+msgstr "Não conseguimos iniciar a verificação. Tente de novo."
 
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
 msgid "We could not update the endpoint. Please try again later."
@@ -16478,6 +16858,10 @@ msgstr "Não conseguimos verificar seu e-mail neste momento."
 msgid "We were unable to verify your email. If your email is not verified already, please try again."
 msgstr "Não conseguimos verificar seu e-mail. Se seu e-mail ainda não foi verificado, por favor, tente novamente."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We will ask for 3 simple face movements. You don't need to touch anything: just follow the instructions on the screen."
+msgstr "Vamos pedir 3 movimentos simples com o rosto. Não precisa tocar em nada: é só seguir as instruções na tela."
+
 #: apps/remix/app/components/dialogs/envelope-distribute-dialog.tsx
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 #: packages/ui/primitives/document-flow/add-subject.tsx
@@ -16760,6 +17144,11 @@ msgstr "Você adicionou um destinatário"
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You approved the document"
 msgstr "Você aprovou o documento"
+
+#. placeholder {0}: data.recipientName
+#: packages/lib/utils/document-audit-logs.ts
+msgid "You approved the identity of {0} manually"
+msgstr "Você aprovou manualmente a identidade de {0}"
 
 #: apps/remix/app/components/dialogs/envelope-cancel-dialog.tsx
 msgid "You are about to cancel <0>\"{title}\"</0>"
@@ -17141,12 +17530,25 @@ msgid "You don't need to sign it anymore."
 msgstr "Você não precisa mais assiná-lo."
 
 #: packages/lib/utils/document-audit-logs.ts
+msgid "You failed an identity verification attempt"
+msgstr "Você não passou em uma tentativa de verificação de identidade"
+
+#: packages/lib/utils/document-audit-logs.ts
 msgid "You failed to validate a 2FA token for the document"
 msgstr "Você falhou ao validar um token 2FA do documento"
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You failed to validate an external 2FA token for the document"
 msgstr "Você falhou ao validar um token de 2FA externo para o documento"
+
+#. placeholder {0}: stage.attemptsLeft
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "You have {0} attempts left."
+msgstr "Você ainda tem {0} tentativas."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "You have 1 attempt left."
+msgstr "Você ainda tem 1 tentativa."
 
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "You have accepted an invitation from <0>{organisationName}</0> to join their organisation."
@@ -17497,6 +17899,11 @@ msgstr "Você solicitou um token de 2FA externo para o documento"
 msgid "You resent an email to {0}"
 msgstr "Você reenviou um e-mail para {0}"
 
+#. placeholder {0}: data.recipientName
+#: packages/lib/utils/document-audit-logs.ts
+msgid "You reset the identity verification attempts of {0}"
+msgstr "Você liberou novas tentativas de verificação de identidade para {0}"
+
 #. placeholder {0}: data.recipientEmail
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You sent an email to {0}"
@@ -17567,6 +17974,10 @@ msgid "You validated an external 2FA token for the document"
 msgstr "Você validou um token de 2FA externo para o documento"
 
 #: packages/lib/utils/document-audit-logs.ts
+msgid "You verified your identity with an ID document and selfie"
+msgstr "Você confirmou sua identidade com documento e selfie"
+
+#: packages/lib/utils/document-audit-logs.ts
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You viewed the document"
 msgstr "Você visualizou o documento"
@@ -17574,6 +17985,10 @@ msgstr "Você visualizou o documento"
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "You will be redirected to sign in, then returned here."
 msgstr "Você será redirecionado para entrar e depois retornará aqui."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "You will need an ID document with a photo (such as an ID card or driver's license) and good lighting."
+msgstr "Você vai precisar de um documento com foto (como RG ou CNH) e de um lugar com boa luz."
 
 #: apps/remix/app/components/dialogs/admin-organisation-create-dialog.tsx
 msgid "You will need to configure any claims or subscription after creating this organisation"
@@ -18066,6 +18481,10 @@ msgstr "Seu código de verificação é {code}"
 #: packages/email/template-components/template-access-auth-2fa.tsx
 msgid "Your verification code:"
 msgstr "Seu código de verificação:"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Your whole face must be visible and well lit, without sunglasses."
+msgstr "Seu rosto precisa aparecer inteiro e bem iluminado, sem óculos escuros."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "your-domain.com another-domain.com"

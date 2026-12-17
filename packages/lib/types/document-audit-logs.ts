@@ -59,6 +59,12 @@ export const ZDocumentAuditLogTypeSchema = z.enum([
   'DOCUMENT_ACCESS_AUTH_2FA_VALIDATED', // When ACCESS AUTH 2FA is successfully validated.
   'DOCUMENT_ACCESS_AUTH_2FA_FAILED', // When ACCESS AUTH 2FA validation fails.
 
+  // CM Sign identity verification (ID document + selfie) events.
+  'DOCUMENT_ACCESS_AUTH_IDENTITY_VERIFIED', // When the recipient passes identity verification.
+  'DOCUMENT_ACCESS_AUTH_IDENTITY_FAILED', // When an identity verification attempt fails.
+  'DOCUMENT_ACCESS_AUTH_IDENTITY_APPROVED', // When a team member approves the recipient manually after reviewing the photos.
+  'DOCUMENT_ACCESS_AUTH_IDENTITY_RESET', // When a team member gives the recipient new attempts.
+
   // CSC / TSP signing events.
   'DOCUMENT_RECIPIENT_CSC_AUTHENTICATED', // Service-scope OAuth complete; CSC credential persisted.
   'DOCUMENT_RECIPIENT_CSC_AUTHENTICATION_FAILED', // Service-scope OAuth completed but TSP returned a blocking error (empty credential list / invalid cert / refused algorithm).
@@ -660,6 +666,66 @@ export const ZDocumentAuditLogEventDocumentRecipientFailed2FAEmailSchema = z.obj
   data: ZAccessAuth2FADataSchema,
 });
 
+const ZAccessAuthIdentityDataSchema = z.object({
+  recipientEmail: z.string(),
+  recipientName: z.string(),
+  recipientId: z.number(),
+  method: z.enum(['SELFIE', 'FACE_MATCH']),
+  attempt: z.number().optional(),
+  /**
+   * Whether the selfie was a live capture with server-issued head movements.
+   */
+  liveness: z.boolean().optional(),
+  faceMatchScore: z.number().nullable().optional(),
+  /**
+   * Short, non-personal explanation of a failed attempt.
+   */
+  reason: z.string().nullable().optional(),
+  /**
+   * SHA-256 of each stored photo, so the images kept outside the document can be proven unchanged.
+   */
+  evidence: z
+    .array(
+      z.object({
+        kind: z.string(),
+        sha256: z.string(),
+      }),
+    )
+    .optional(),
+});
+
+/**
+ * Event: Recipient passed identity verification.
+ */
+export const ZDocumentAuditLogEventDocumentRecipientIdentityVerifiedSchema = z.object({
+  type: z.literal(DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_ACCESS_AUTH_IDENTITY_VERIFIED),
+  data: ZAccessAuthIdentityDataSchema,
+});
+
+/**
+ * Event: Recipient failed an identity verification attempt.
+ */
+export const ZDocumentAuditLogEventDocumentRecipientIdentityFailedSchema = z.object({
+  type: z.literal(DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_ACCESS_AUTH_IDENTITY_FAILED),
+  data: ZAccessAuthIdentityDataSchema,
+});
+
+/**
+ * Event: Team member approved the recipient's identity manually.
+ */
+export const ZDocumentAuditLogEventDocumentRecipientIdentityApprovedSchema = z.object({
+  type: z.literal(DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_ACCESS_AUTH_IDENTITY_APPROVED),
+  data: ZAccessAuthIdentityDataSchema,
+});
+
+/**
+ * Event: Team member reset the recipient's identity verification attempts.
+ */
+export const ZDocumentAuditLogEventDocumentRecipientIdentityResetSchema = z.object({
+  type: z.literal(DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_ACCESS_AUTH_IDENTITY_RESET),
+  data: ZAccessAuthIdentityDataSchema,
+});
+
 /**
  * Event: Document sent.
  */
@@ -924,6 +990,10 @@ export const ZDocumentAuditLogSchema = ZDocumentAuditLogBaseSchema.and(
     ZDocumentAuditLogEventDocumentRecipientRequested2FAEmailSchema,
     ZDocumentAuditLogEventDocumentRecipientValidated2FAEmailSchema,
     ZDocumentAuditLogEventDocumentRecipientFailed2FAEmailSchema,
+    ZDocumentAuditLogEventDocumentRecipientIdentityVerifiedSchema,
+    ZDocumentAuditLogEventDocumentRecipientIdentityFailedSchema,
+    ZDocumentAuditLogEventDocumentRecipientIdentityApprovedSchema,
+    ZDocumentAuditLogEventDocumentRecipientIdentityResetSchema,
     ZDocumentAuditLogEventDocumentSentSchema,
     ZDocumentAuditLogEventDocumentTitleUpdatedSchema,
     ZDocumentAuditLogEventDocumentExternalIdUpdatedSchema,
