@@ -2,7 +2,7 @@ import { RecipientIdentityVerificationStatus } from '@prisma/client';
 
 import { IDENTITY_MAX_IMAGE_BYTES } from '../../constants/identity-verification';
 import { AppError, AppErrorCode } from '../../errors/app-error';
-import { checkDocument, isFaceServiceEnabled } from './face-service';
+import { checkDocument, isFaceServiceEnabled, type TDocumentCheckResult } from './face-service';
 import { getRecipientIdentityContext } from './get-recipient-identity-context';
 import { IDENTITY_VERIFICATION_BLOCKED } from './start-identity-challenge';
 import { assertIdentityImage } from './submit-identity-evidence';
@@ -68,6 +68,22 @@ export const checkIdentityDocument = async ({ token, documentFront, documentBack
   return {
     isChecked: true,
     isDocument: result.isDocument,
+    problem: getDocumentProblem(result),
     isServiceUnavailable: result.reason?.includes('face service') ?? false,
   };
+};
+
+/**
+ * A name that cannot be checked (empty, or only short words) is not held against the recipient.
+ */
+export const getDocumentProblem = (result: TDocumentCheckResult) => {
+  if (!result.isDocument) {
+    return 'NOT_A_DOCUMENT' as const;
+  }
+
+  if (result.nameMatch === false) {
+    return 'NAME_NOT_FOUND' as const;
+  }
+
+  return null;
 };

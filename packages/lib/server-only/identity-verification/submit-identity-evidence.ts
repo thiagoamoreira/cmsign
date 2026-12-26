@@ -48,7 +48,12 @@ export type SubmitIdentityEvidenceOptions = {
   requestMetadata?: RequestMetadata;
 };
 
-export type TIdentityFailureReason = 'NOT_A_DOCUMENT' | 'MOVEMENT' | 'FACE_MISMATCH' | 'SERVICE_UNAVAILABLE';
+export type TIdentityFailureReason =
+  | 'NOT_A_DOCUMENT'
+  | 'NAME_NOT_FOUND'
+  | 'MOVEMENT'
+  | 'FACE_MISMATCH'
+  | 'SERVICE_UNAVAILABLE';
 
 const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 
@@ -190,7 +195,7 @@ export const submitIdentityEvidence = async ({
       name: recipient.name,
     });
 
-    if (documentCheck.isDocument) {
+    if (documentCheck.isDocument && documentCheck.nameMatch !== false) {
       liveness = await checkLiveness({
         document: method === 'FACE_MATCH' ? documentFront : null,
         frames,
@@ -305,6 +310,8 @@ export const submitIdentityEvidence = async ({
 
   if (documentCheck && !documentCheck.isDocument) {
     failure = documentCheck.reason?.includes('face service') ? 'SERVICE_UNAVAILABLE' : 'NOT_A_DOCUMENT';
+  } else if (documentCheck?.nameMatch === false) {
+    failure = 'NAME_NOT_FOUND';
   } else if (liveness && !liveness.live) {
     failure = liveness.reason?.includes('unavailable') ? 'SERVICE_UNAVAILABLE' : 'MOVEMENT';
   } else if (method === 'FACE_MATCH' && (score === null || score < minScore)) {

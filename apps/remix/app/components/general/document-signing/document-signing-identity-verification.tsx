@@ -17,6 +17,8 @@ export type DocumentSigningIdentityVerificationProps = {
   gate: TRecipientIdentityGate;
 };
 
+const IDENTITY_NAME_RETRIES_BEFORE_REVIEW = 3;
+
 type Capture = {
   front: Blob | null;
   back: Blob | null;
@@ -25,7 +27,7 @@ type Capture = {
 
 type Stage =
   | { type: 'intro' }
-  | { type: 'document-front'; error?: string }
+  | { type: 'document-front'; error?: string; canSendForReview?: boolean }
   | { type: 'document-back' }
   | { type: 'document-checking' }
   | { type: 'live-intro' }
@@ -108,6 +110,8 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
   const capture = useRef<Capture>({ front: null, back: null, selfies: [] });
   const frames = useRef<Frame[]>([]);
   const isDocumentChecked = useRef(false);
+  const nameRetries = useRef(0);
+  const photosForReview = useRef<Pick<Capture, 'front' | 'back'> | null>(null);
 
   const baseUrl = formatPath(`/api/identity/token/${encodeURIComponent(gate.token)}`);
 
@@ -115,9 +119,17 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
     msg`We could not recognise an ID document in the photo. Photograph the document itself (ID card or driver's license), inside the frame, with the photo and the text readable.`,
   );
 
+  const nameNotFoundMessage = _(
+    msg`We could not find your name on the document. Photograph it with more light and without glare. If the name in the request is wrong, ask the sender to correct it.`,
+  );
+
   const reasonMessage = (reason: string | null) => {
     if (reason === 'NOT_A_DOCUMENT') {
       return notADocumentMessage;
+    }
+
+    if (reason === 'NAME_NOT_FOUND') {
+      return nameNotFoundMessage;
     }
 
     if (reason === 'FACE_MISMATCH') {
@@ -196,18 +208,31 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
         type: 'failed',
         reason: reasonMessage(body?.reason ?? null),
         attemptsLeft: body?.attemptsLeft ?? 0,
-        isDocumentProblem: body?.reason === 'NOT_A_DOCUMENT',
+        isDocumentProblem: body?.reason === 'NOT_A_DOCUMENT' || body?.reason === 'NAME_NOT_FOUND',
       });
     } catch {
       setStage({ type: 'error', message: _(msg`We could not send your photos. Please try again.`) });
     }
   };
 
-  const restartDocument = (error?: string) => {
+  const restartDocument = (error?: string, canSendForReview = false) => {
+    photosForReview.current = canSendForReview ? { front: capture.current.front, back: capture.current.back } : null;
     capture.current = { front: null, back: null, selfies: [] };
     frames.current = [];
     isDocumentChecked.current = false;
-    setStage({ type: 'document-front', error });
+    setStage({ type: 'document-front', error, canSendForReview });
+  };
+
+  // After repeated name misses the recipient can still submit; the attempt fails and keeps the photos,
+  // so the sender can review them and approve manually instead of the recipient being stuck.
+  const sendForReview = () => {
+    if (!photosForReview.current?.front) {
+      return;
+    }
+
+    capture.current = { ...photosForReview.current, selfies: [] };
+    isDocumentChecked.current = true;
+    restartSelfie();
   };
 
   const checkDocumentPhotos = async () => {
@@ -247,6 +272,12 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
 
       if (!body?.isDocument) {
         restartDocument(notADocumentMessage);
+        return;
+      }
+
+      if (body?.problem === 'NAME_NOT_FOUND') {
+        nameRetries.current += 1;
+        restartDocument(nameNotFoundMessage, nameRetries.current >= IDENTITY_NAME_RETRIES_BEFORE_REVIEW);
         return;
       }
 
@@ -347,6 +378,8 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
             title={_(msg`Front of the document`)}
             help={_(msg`The side with your photo. Place the ID document inside the frame, well lit and without glare.`)}
             error={stage.error}
+            skipLabel={stage.canSendForReview ? _(msg`Send these photos for review`) : undefined}
+            onSkip={stage.canSendForReview ? sendForReview : undefined}
             onCapture={(blob) => {
               capture.current.front = blob;
               setStage({ type: 'document-back' });

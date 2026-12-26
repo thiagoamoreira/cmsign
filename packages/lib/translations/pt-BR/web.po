@@ -12332,6 +12332,10 @@ msgstr "Enviar teste"
 msgid "Send Test Email"
 msgstr "Enviar e-mail de teste"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Send these photos for review"
+msgstr "Enviar estas fotos para análise"
+
 #: apps/remix/app/components/tables/documents-table-sender-filter.tsx
 #: apps/remix/app/components/tables/documents-table.tsx
 #: apps/remix/app/components/tables/inbox-table.tsx
@@ -16464,6 +16468,10 @@ msgstr "Não conseguimos confirmar sua identidade depois de várias tentativas."
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-delete-dialog.tsx
 msgid "We could not delete the endpoint. Please try again later."
 msgstr "Não foi possível excluir o endpoint. Tente novamente mais tarde."
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not find your name on the document. Photograph it with more light and without glare. If the name in the request is wrong, ask the sender to correct it."
+msgstr "Não encontramos o seu nome no documento. Fotografe com mais luz e sem reflexo. Se o nome no envio estiver errado, peça a quem enviou para corrigir."
 
 #: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 msgid "We could not open the camera."
