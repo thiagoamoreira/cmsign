@@ -1,5 +1,6 @@
 import { getOptionalNonEmbedSession } from '@documenso/auth/server/lib/session/embed-session-restrictions';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { checkIdentityDocument } from '@documenso/lib/server-only/identity-verification/check-identity-document';
 import { getIdentityEvidenceFile } from '@documenso/lib/server-only/identity-verification/manage-envelope-identity-verifications';
 import {
   IDENTITY_VERIFICATION_BLOCKED,
@@ -9,6 +10,7 @@ import { submitIdentityEvidence } from '@documenso/lib/server-only/identity-veri
 import { assertRateLimit } from '@documenso/lib/server-only/rate-limit/rate-limit-middleware';
 import {
   identityChallengeRateLimit,
+  identityDocumentRateLimit,
   identityEvidenceRateLimit,
 } from '@documenso/lib/server-only/rate-limit/rate-limits';
 import { sValidator } from '@hono/standard-validator';
@@ -88,6 +90,31 @@ export const identityRoute = new Hono<HonoEnv>()
       );
 
       return c.json(await startIdentityChallenge({ token }));
+    } catch (error) {
+      return toErrorResponse(c, error);
+    }
+  })
+  .post('/token/:token/document', sValidator('param', ZTokenParamsSchema), async (c) => {
+    const { token } = c.req.valid('param');
+    const { requestMetadata } = c.get('context');
+
+    try {
+      assertRateLimit(
+        await identityDocumentRateLimit.check({
+          ip: requestMetadata.ipAddress ?? 'unknown',
+          identifier: token,
+        }),
+      );
+
+      const body = await c.req.parseBody();
+
+      return c.json(
+        await checkIdentityDocument({
+          token,
+          documentFront: await readFile(body.front),
+          documentBack: await readFile(body.back),
+        }),
+      );
     } catch (error) {
       return toErrorResponse(c, error);
     }

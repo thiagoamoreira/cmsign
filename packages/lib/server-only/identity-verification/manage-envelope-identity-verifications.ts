@@ -127,6 +127,7 @@ export const getEnvelopeIdentityVerifications = async (options: EnvelopeAccessOp
         attempts: verification?.attempts ?? 0,
         maxAttempts: IDENTITY_MAX_ATTEMPTS,
         faceMatchScore: verification?.faceMatchScore ?? null,
+        documentNameMatch: readDocumentNameMatch(verification?.documentCheck),
         verifiedAt: verification?.verifiedAt ?? null,
         approvedManually: verification?.approvedByUserId !== null && verification?.approvedByUserId !== undefined,
         evidence: sortEvidence(verification?.evidence ?? []).map((item) => ({
@@ -292,4 +293,14 @@ export const getIdentityEvidenceFile = async ({
   });
 
   return { bytes, mimeType: evidence.mimeType };
+};
+
+const readDocumentNameMatch = (documentCheck: unknown): boolean | null => {
+  if (documentCheck && typeof documentCheck === 'object' && 'nameMatch' in documentCheck) {
+    const { nameMatch } = documentCheck;
+
+    return typeof nameMatch === 'boolean' ? nameMatch : null;
+  }
+
+  return null;
 };

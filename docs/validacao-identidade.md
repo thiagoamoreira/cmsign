@@ -20,7 +20,7 @@ Não vale para links diretos de modelo nem para assinatura incorporada (embed): 
 
 1. Abre o link de assinatura e vê só a tela de verificação; nenhum dado do documento é carregado antes.
 2. Aceita o termo de consentimento (LGPD), que cita a empresa (`NEXT_PUBLIC_BRAND_COMPANY_NAME`) e, se configurada, a política de privacidade.
-3. Fotografa a frente e o verso do documento (o verso pode ser pulado).
+3. Fotografa a frente (o lado com foto) e o verso do documento (o verso pode ser pulado). Com o serviço de rosto ligado, as fotos são conferidas na hora, sem gastar tentativa: precisa haver uma foto 3x4 pequena (um rosto grande demais é selfie, não documento) e texto impresso de documento (como "República Federativa do Brasil", "Carteira Nacional de Habilitação", "Registro Geral", CPF, datas). Se não reconhecer, pede para fotografar de novo. O nome do signatário também é procurado no documento.
 4. Selfie:
    - **Com o serviço de rosto ligado:** selfie ao vivo. O servidor sorteia 3 movimentos (de frente + dois entre esquerda, direita e cima), válidos por 10 minutos e para um único envio. O navegador grava 8 quadros por movimento.
    - **Sem o serviço:** 3 selfies comuns. Só disponível para "documento + selfie".
@@ -28,7 +28,7 @@ Não vale para links diretos de modelo nem para assinatura incorporada (embed): 
 
 ## O que o remetente vê
 
-Na página do documento, o quadro **Verificação de identidade** mostra, por destinatário: status, tentativas, semelhança facial e as fotos de cada tentativa. Ações:
+Na página do documento, o quadro **Verificação de identidade** mostra, por destinatário: status, tentativas, semelhança facial, se o nome foi encontrado no documento e as fotos de cada tentativa. Ações:
 
 - **Aprovar manualmente:** libera o destinatário depois de conferir as fotos (por exemplo, documento antigo que o serviço não lê).
 - **Liberar novas tentativas:** zera o contador de quem foi bloqueado.
@@ -37,6 +37,7 @@ Tentativas reprovadas também guardam um quadro de cada movimento, para essa con
 
 ## Garantias no servidor
 
+- O envio das fotos confere o documento de novo (a checagem da tela é só para orientar); foto que não é documento reprova a tentativa.
 - Assinar campos e concluir o documento exigem a verificação aprovada (`assertRecipientIdentityVerified`), mesmo chamando a API direto.
 - As fotos só são servidas a membros da equipe com acesso ao envelope (`/api/identity/envelope/:envelopeId/evidence/:evidenceId`).
 - Envio de fotos e pedido de desafio têm limite de taxa por IP e por link.

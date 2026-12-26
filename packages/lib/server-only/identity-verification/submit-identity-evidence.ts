@@ -20,7 +20,13 @@ import type { RequestMetadata } from '../../universal/extract-request-metadata';
 import { putFileServerSide } from '../../universal/upload/put-file.server';
 import { createDocumentAuditLogData } from '../../utils/document-audit-logs';
 import { detectImageMimeType } from '../../utils/identity-verification';
-import { checkLiveness, isFaceServiceEnabled, type TLivenessResult } from './face-service';
+import {
+  checkDocument,
+  checkLiveness,
+  isFaceServiceEnabled,
+  type TDocumentCheckResult,
+  type TLivenessResult,
+} from './face-service';
 import { getRecipientIdentityContext } from './get-recipient-identity-context';
 import { IDENTITY_VERIFICATION_BLOCKED } from './start-identity-challenge';
 
@@ -42,13 +48,13 @@ export type SubmitIdentityEvidenceOptions = {
   requestMetadata?: RequestMetadata;
 };
 
-export type TIdentityFailureReason = 'MOVEMENT' | 'FACE_MISMATCH' | 'SERVICE_UNAVAILABLE';
+export type TIdentityFailureReason = 'NOT_A_DOCUMENT' | 'MOVEMENT' | 'FACE_MISMATCH' | 'SERVICE_UNAVAILABLE';
 
 const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 
 const invalid = (message: string) => new AppError(AppErrorCode.INVALID_BODY, { message });
 
-const assertImage = (bytes: Uint8Array, label: string, maxBytes: number) => {
+export const assertIdentityImage = (bytes: Uint8Array, label: string, maxBytes: number) => {
   const mimeType = detectImageMimeType(bytes);
 
   if (!mimeType) {
@@ -119,7 +125,7 @@ export const submitIdentityEvidence = async ({
     {
       kind: 'document_front',
       bytes: documentFront,
-      mimeType: assertImage(documentFront, 'Document front', IDENTITY_MAX_IMAGE_BYTES),
+      mimeType: assertIdentityImage(documentFront, 'Document front', IDENTITY_MAX_IMAGE_BYTES),
     },
   ];
 
@@ -127,11 +133,12 @@ export const submitIdentityEvidence = async ({
     photos.push({
       kind: 'document_back',
       bytes: documentBack,
-      mimeType: assertImage(documentBack, 'Document back', IDENTITY_MAX_IMAGE_BYTES),
+      mimeType: assertIdentityImage(documentBack, 'Document back', IDENTITY_MAX_IMAGE_BYTES),
     });
   }
 
   let liveness: TLivenessResult | null = null;
+  let documentCheck: TDocumentCheckResult | null = null;
 
   if (isLive) {
     // A static photo must never stand in for the live selfie when the service can check movement.
@@ -177,14 +184,22 @@ export const submitIdentityEvidence = async ({
       });
     }
 
-    liveness = await checkLiveness({
-      document: method === 'FACE_MATCH' ? documentFront : null,
-      frames,
-      challenge: challenge.data,
+    documentCheck = await checkDocument({
+      front: documentFront,
+      back: documentBack,
+      name: recipient.name,
     });
 
+    if (documentCheck.isDocument) {
+      liveness = await checkLiveness({
+        document: method === 'FACE_MATCH' ? documentFront : null,
+        frames,
+        challenge: challenge.data,
+      });
+    }
+
     // A failed attempt still keeps one frame per movement, so a team member can review it and approve.
-    const selfieFrameIndexes = liveness.live
+    const selfieFrameIndexes = liveness?.live
       ? liveness.best
       : challenge.data.flatMap((_, step) => {
           const stepFrames = frames.flatMap((frame, index) => (frame.step === step ? [index] : []));
@@ -208,7 +223,7 @@ export const submitIdentityEvidence = async ({
       photos.push({
         kind: `selfie_${index + 1}`,
         bytes: selfie,
-        mimeType: assertImage(selfie, 'Selfie', IDENTITY_MAX_IMAGE_BYTES),
+        mimeType: assertIdentityImage(selfie, 'Selfie', IDENTITY_MAX_IMAGE_BYTES),
       });
     });
   }
@@ -288,7 +303,9 @@ export const submitIdentityEvidence = async ({
 
   let failure: TIdentityFailureReason | null = null;
 
-  if (liveness && !liveness.live) {
+  if (documentCheck && !documentCheck.isDocument) {
+    failure = documentCheck.reason?.includes('face service') ? 'SERVICE_UNAVAILABLE' : 'NOT_A_DOCUMENT';
+  } else if (liveness && !liveness.live) {
     failure = liveness.reason?.includes('unavailable') ? 'SERVICE_UNAVAILABLE' : 'MOVEMENT';
   } else if (method === 'FACE_MATCH' && (score === null || score < minScore)) {
     failure = 'FACE_MISMATCH';
@@ -302,9 +319,19 @@ export const submitIdentityEvidence = async ({
     attempt,
     liveness: Boolean(liveness),
     faceMatchScore: score,
-    reason: failure ? (liveness?.reason ?? failure.toLowerCase()) : null,
+    reason: failure ? (liveness?.reason ?? documentCheck?.reason ?? failure.toLowerCase()) : null,
+    documentNameMatch: documentCheck?.nameMatch ?? null,
+    documentEvidence: documentCheck?.evidence ?? [],
     evidence,
   };
+
+  const storedDocumentCheck = documentCheck
+    ? {
+        isDocument: documentCheck.isDocument,
+        nameMatch: documentCheck.nameMatch,
+        evidence: documentCheck.evidence,
+      }
+    : Prisma.DbNull;
 
   const now = new Date();
 
@@ -319,6 +346,7 @@ export const submitIdentityEvidence = async ({
           verifiedAt: now,
           consentAt: now,
           faceMatchScore: score,
+          documentCheck: storedDocumentCheck,
           ipAddress: requestMetadata?.ipAddress ?? null,
           userAgent: requestMetadata?.userAgent?.slice(0, 300) ?? null,
         },
@@ -356,6 +384,7 @@ export const submitIdentityEvidence = async ({
         status: isBlocked ? RecipientIdentityVerificationStatus.BLOCKED : RecipientIdentityVerificationStatus.PENDING,
         consentAt: now,
         faceMatchScore: score,
+        documentCheck: storedDocumentCheck,
         ipAddress: requestMetadata?.ipAddress ?? null,
         userAgent: requestMetadata?.userAgent?.slice(0, 300) ?? null,
       },

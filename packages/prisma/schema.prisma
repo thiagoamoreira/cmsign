@@ -722,6 +722,7 @@ model RecipientIdentityVerification {
   status            RecipientIdentityVerificationStatus @default(PENDING)
   attempts          Int                                 @default(0)
   faceMatchScore    Float?
+  documentCheck     Json?
   /// Movements the recipient must perform in the live selfie, issued by the server.
   challenge         Json?
   challengeIssuedAt DateTime?

@@ -1,5 +1,6 @@
 import { formatPath } from '@documenso/lib/constants/app';
 import { trpc } from '@documenso/trpc/react';
+import { cn } from '@documenso/ui/lib/utils';
 import { Badge } from '@documenso/ui/primitives/badge';
 import { Button } from '@documenso/ui/primitives/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@documenso/ui/primitives/dialog';
@@ -93,6 +94,15 @@ export const DocumentPageViewIdentityVerification = ({ envelopeId }: DocumentPag
                   {item.method === 'FACE_MATCH' ? <Trans>ID + selfie + face match</Trans> : <Trans>ID + selfie</Trans>}
                   {item.faceMatchScore !== null && <> · {Math.round(item.faceMatchScore * 100)}%</>}
                 </p>
+                {item.documentNameMatch !== null && (
+                  <p className={cn('text-xs', { 'text-destructive': !item.documentNameMatch })}>
+                    {item.documentNameMatch ? (
+                      <Trans>Name found on the document</Trans>
+                    ) : (
+                      <Trans>Name not found on the document</Trans>
+                    )}
+                  </p>
+                )}
               </div>
 
               {item.status === 'VERIFIED' && (

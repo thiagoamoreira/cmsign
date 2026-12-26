@@ -3376,6 +3376,10 @@ msgstr "Configurações da Caixa de Seleção"
 msgid "Checkbox values"
 msgstr "Valores da caixa de seleção"
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Checking the document…"
+msgstr "Conferindo o documento…"
+
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 #: apps/remix/app/components/general/billing-plans.tsx
@@ -9060,9 +9064,17 @@ msgstr "Nome (A-Z)"
 msgid "Name (Z-A)"
 msgstr "Nome (Z-A)"
 
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Name found on the document"
+msgstr "Nome encontrado no documento"
+
 #: apps/remix/app/components/dialogs/sign-field-name-dialog.tsx
 msgid "Name is required"
 msgstr "O nome é obrigatório"
+
+#: apps/remix/app/components/general/document/document-page-view-identity-verification.tsx
+msgid "Name not found on the document"
+msgstr "Nome não encontrado no documento"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "Name Settings"
@@ -10283,10 +10295,6 @@ msgstr "Fixar"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 msgid "Place and configure form fields in the document"
 msgstr "Posicione e configure os campos do formulário no documento"
-
-#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
-msgid "Place the ID document inside the frame, well lit and without glare."
-msgstr "Posicione o documento dentro da moldura, bem iluminado e sem reflexo."
 
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
@@ -14315,6 +14323,10 @@ msgstr "O link de compartilhamento não pôde ser criado neste momento. Por favo
 msgid "The sharing link has been copied to your clipboard."
 msgstr "O link de compartilhamento foi copiado para sua área de transferência."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "The side with your photo. Place the ID document inside the frame, well lit and without glare."
+msgstr "O lado com a sua foto. Posicione o documento dentro da moldura, bem iluminado e sem reflexo."
+
 #: packages/ui/components/document/document-send-email-message-helper.tsx
 msgid "The signer's email"
 msgstr "O e-mail do signatário"
@@ -14436,6 +14448,7 @@ msgstr "A autenticação de dois fatores do usuário foi redefinida com sucesso.
 msgid "The verification expired. Please start the selfie again."
 msgstr "A verificação expirou. Comece a selfie de novo."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 msgid "The verification service is unavailable right now. Please try again in a few minutes."
 msgstr "O serviço de verificação está indisponível no momento. Tente de novo em alguns minutos."
@@ -15235,6 +15248,10 @@ msgstr "Destinatários demais"
 #: apps/remix/app/components/dialogs/ai-recipient-detection-dialog.tsx
 msgid "Too many requests"
 msgstr "Muitas solicitações"
+
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "Too many tries in a short time. Please wait a few minutes."
+msgstr "Muitas tentativas em pouco tempo. Aguarde alguns minutos."
 
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
 msgid "Too many verification attempts. Please wait 15 minutes and try again."
@@ -16456,6 +16473,10 @@ msgstr "Não conseguimos abrir a câmera."
 msgid "We could not open the camera. You can use your device camera with the button below."
 msgstr "Não conseguimos abrir a câmera. Você pode usar a câmera do aparelho pelo botão abaixo."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
+msgid "We could not recognise an ID document in the photo. Photograph the document itself (ID card or driver's license), inside the frame, with the photo and the text readable."
+msgstr "Não reconhecemos um documento de identidade na foto. Fotografe o próprio documento (RG ou CNH), dentro da moldura, com a foto e o texto legíveis."
+
 #: apps/remix/app/components/general/external-2fa-endpoint-test-button.tsx
 msgid "We could not send the test request. Please try again later."
 msgstr "Não foi possível enviar a solicitação de teste. Tente novamente mais tarde."
@@ -16464,6 +16485,7 @@ msgstr "Não foi possível enviar a solicitação de teste. Tente novamente mais
 msgid "We could not send your code. Try again, or contact the sender of this document."
 msgstr "Não foi possível enviar seu código. Tente novamente ou entre em contato com o remetente deste documento."
 
+#: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-identity-verification.tsx
 msgid "We could not send your photos. Please try again."

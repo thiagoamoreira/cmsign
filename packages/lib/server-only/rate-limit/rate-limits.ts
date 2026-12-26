@@ -199,3 +199,11 @@ export const identityChallengeRateLimit = createRateLimit({
   globalMax: 120,
   window: '15m',
 });
+
+// Each check runs OCR on the face service; a recipient retaking a blurry photo needs only a few.
+export const identityDocumentRateLimit = createRateLimit({
+  action: 'identity.check-document',
+  max: 15,
+  globalMax: 90,
+  window: '15m',
+});

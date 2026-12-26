@@ -25,14 +25,15 @@ type Capture = {
 
 type Stage =
   | { type: 'intro' }
-  | { type: 'document-front' }
+  | { type: 'document-front'; error?: string }
   | { type: 'document-back' }
+  | { type: 'document-checking' }
   | { type: 'live-intro' }
   | { type: 'live' }
   | { type: 'selfie'; index: number }
   | { type: 'review' }
   | { type: 'submitting' }
-  | { type: 'failed'; reason: string; attemptsLeft: number }
+  | { type: 'failed'; reason: string; attemptsLeft: number; isDocumentProblem: boolean }
   | { type: 'error'; message: string }
   | { type: 'blocked' }
   | { type: 'verified' };
@@ -106,10 +107,19 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
 
   const capture = useRef<Capture>({ front: null, back: null, selfies: [] });
   const frames = useRef<Frame[]>([]);
+  const isDocumentChecked = useRef(false);
 
   const baseUrl = formatPath(`/api/identity/token/${encodeURIComponent(gate.token)}`);
 
+  const notADocumentMessage = _(
+    msg`We could not recognise an ID document in the photo. Photograph the document itself (ID card or driver's license), inside the frame, with the photo and the text readable.`,
+  );
+
   const reasonMessage = (reason: string | null) => {
+    if (reason === 'NOT_A_DOCUMENT') {
+      return notADocumentMessage;
+    }
+
     if (reason === 'FACE_MISMATCH') {
       return _(
         msg`We could not confirm that the selfie matches the photo on the document. Try again with more light and the document photo clearly visible.`,
@@ -182,7 +192,66 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
         return;
       }
 
-      setStage({ type: 'failed', reason: reasonMessage(body?.reason ?? null), attemptsLeft: body?.attemptsLeft ?? 0 });
+      setStage({
+        type: 'failed',
+        reason: reasonMessage(body?.reason ?? null),
+        attemptsLeft: body?.attemptsLeft ?? 0,
+        isDocumentProblem: body?.reason === 'NOT_A_DOCUMENT',
+      });
+    } catch {
+      setStage({ type: 'error', message: _(msg`We could not send your photos. Please try again.`) });
+    }
+  };
+
+  const restartDocument = (error?: string) => {
+    capture.current = { front: null, back: null, selfies: [] };
+    frames.current = [];
+    isDocumentChecked.current = false;
+    setStage({ type: 'document-front', error });
+  };
+
+  const checkDocumentPhotos = async () => {
+    setStage({ type: 'document-checking' });
+
+    const form = new FormData();
+
+    if (capture.current.front) {
+      form.set('front', capture.current.front, 'front.jpg');
+    }
+
+    if (capture.current.back) {
+      form.set('back', capture.current.back, 'back.jpg');
+    }
+
+    try {
+      const response = await fetch(`${baseUrl}/document`, { method: 'POST', body: form });
+      const body = await response.json().catch(() => null);
+
+      if (response.status === 423) {
+        setStage({ type: 'blocked' });
+        return;
+      }
+
+      if (response.status === 429) {
+        setStage({ type: 'error', message: _(msg`Too many tries in a short time. Please wait a few minutes.`) });
+        return;
+      }
+
+      if (!response.ok || body?.isServiceUnavailable) {
+        setStage({
+          type: 'error',
+          message: _(msg`The verification service is unavailable right now. Please try again in a few minutes.`),
+        });
+        return;
+      }
+
+      if (!body?.isDocument) {
+        restartDocument(notADocumentMessage);
+        return;
+      }
+
+      isDocumentChecked.current = true;
+      restartSelfie();
     } catch {
       setStage({ type: 'error', message: _(msg`We could not send your photos. Please try again.`) });
     }
@@ -276,7 +345,8 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
             step={1}
             facing="environment"
             title={_(msg`Front of the document`)}
-            help={_(msg`Place the ID document inside the frame, well lit and without glare.`)}
+            help={_(msg`The side with your photo. Place the ID document inside the frame, well lit and without glare.`)}
+            error={stage.error}
             onCapture={(blob) => {
               capture.current.front = blob;
               setStage({ type: 'document-back' });
@@ -295,13 +365,25 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
             skipLabel={_(msg`My document has no back`)}
             onCapture={(blob) => {
               capture.current.back = blob;
-              restartSelfie();
+              void checkDocumentPhotos();
             }}
             onSkip={() => {
               capture.current.back = null;
-              restartSelfie();
+              void checkDocumentPhotos();
             }}
           />
+        );
+
+      case 'document-checking':
+        return (
+          <StepCard step={1}>
+            <div className="flex flex-col items-center py-6 text-center">
+              <Spinner className="h-8 w-8" />
+              <p className="mt-4">
+                <Trans>Checking the document…</Trans>
+              </p>
+            </div>
+          </StepCard>
         );
 
       case 'live-intro':
@@ -368,14 +450,7 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
 
       case 'review':
         return (
-          <ReviewPhotos
-            capture={capture.current}
-            onRestart={() => {
-              capture.current = { front: null, back: null, selfies: [] };
-              setStage({ type: 'document-front' });
-            }}
-            onSubmit={() => void submit()}
-          />
+          <ReviewPhotos capture={capture.current} onRestart={() => restartDocument()} onSubmit={() => void submit()} />
         );
 
       case 'submitting':
@@ -409,7 +484,10 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
               )}
             </p>
 
-            <Button className="mt-6 w-full" onClick={restartSelfie}>
+            <Button
+              className="mt-6 w-full"
+              onClick={() => (stage.isDocumentProblem ? restartDocument() : restartSelfie())}
+            >
               <Trans>Try again</Trans>
             </Button>
           </StepCard>
@@ -426,7 +504,22 @@ export const DocumentSigningIdentityVerification = ({ gate }: DocumentSigningIde
               <AlertDescription>{stage.message}</AlertDescription>
             </Alert>
 
-            <Button className="mt-6 w-full" onClick={restartSelfie}>
+            <Button
+              className="mt-6 w-full"
+              onClick={() => {
+                if (isDocumentChecked.current) {
+                  restartSelfie();
+                  return;
+                }
+
+                if (capture.current.front) {
+                  void checkDocumentPhotos();
+                  return;
+                }
+
+                restartDocument();
+              }}
+            >
               <Trans>Try again</Trans>
             </Button>
           </StepCard>
@@ -496,11 +589,12 @@ type CameraCaptureProps = {
   title: string;
   help: string;
   skipLabel?: string;
+  error?: string;
   onCapture: (blob: Blob) => void;
   onSkip?: () => void;
 };
 
-const CameraCapture = ({ step, facing, title, help, skipLabel, onCapture, onSkip }: CameraCaptureProps) => {
+const CameraCapture = ({ step, facing, title, help, skipLabel, error, onCapture, onSkip }: CameraCaptureProps) => {
   const { _ } = useLingui();
 
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -635,6 +729,12 @@ const CameraCapture = ({ step, facing, title, help, skipLabel, onCapture, onSkip
     <StepCard step={step} icon={isSelfie ? <CameraIcon className="h-6 w-6" /> : <IdCardIcon className="h-6 w-6" />}>
       <h2 className="font-semibold text-xl">{title}</h2>
       <p className="mt-2 text-muted-foreground text-sm">{help}</p>
+
+      {error && (
+        <Alert variant="destructive" className="mt-4">
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
 
       <div
         className={cn('relative mt-4 overflow-hidden rounded-lg bg-black', isSelfie ? 'aspect-[3/4]' : 'aspect-[4/3]')}

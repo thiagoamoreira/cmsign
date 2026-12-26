@@ -678,6 +678,14 @@ const ZAccessAuthIdentityDataSchema = z.object({
   liveness: z.boolean().optional(),
   faceMatchScore: z.number().nullable().optional(),
   /**
+   * Whether the recipient's name was read on the ID document (null when not checked).
+   */
+  documentNameMatch: z.boolean().nullable().optional(),
+  /**
+   * What was recognised on the ID document photos, such as printed labels and the CPF pattern.
+   */
+  documentEvidence: z.array(z.string()).optional(),
+  /**
    * Short, non-personal explanation of a failed attempt.
    */
   reason: z.string().nullable().optional(),
