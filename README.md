@@ -20,8 +20,7 @@ Principais recursos:
 - Organizações, equipes, pastas, webhooks e API
 - Interface e e-mails em português do Brasil
 - Marca configurável por variáveis de ambiente (white-label)
-
-Em desenvolvimento: validação de identidade do signatário por documento com foto + selfie.
+- Validação de identidade do signatário (documento com foto + selfie ao vivo, com comparação facial opcional). Veja [docs/validacao-identidade.md](docs/validacao-identidade.md).
 
 ## Marca configurável
 

@@ -277,6 +277,7 @@ export const createDocumentFromDirectTemplate = async ({
   const isAccessAuthValid = match(derivedRecipientAccessAuth.at(0))
     .with(DocumentAccessAuth.ACCOUNT, () => user && user?.email === directRecipientEmail)
     .with(DocumentAccessAuth.TWO_FACTOR_AUTH, DocumentAccessAuth.EXTERNAL_TWO_FACTOR_AUTH, () => false) // Not supported for direct templates
+    .with(DocumentAccessAuth.IDENTITY_SELFIE, DocumentAccessAuth.IDENTITY_FACE_MATCH, () => false) // Not supported here
     .with(undefined, () => true)
     .exhaustive();
 

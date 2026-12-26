@@ -685,6 +685,26 @@ export const formatDocumentAuditLogAction = (i18n: I18n, auditLog: TDocumentAudi
         user: msg`${user} failed to validate a 2FA token for the document`,
       };
     })
+    .with({ type: DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_ACCESS_AUTH_IDENTITY_VERIFIED }, () => ({
+      anonymous: msg`Recipient verified their identity with an ID document and selfie`,
+      you: msg`You verified your identity with an ID document and selfie`,
+      user: msg`${user} verified their identity with an ID document and selfie`,
+    }))
+    .with({ type: DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_ACCESS_AUTH_IDENTITY_FAILED }, () => ({
+      anonymous: msg`Recipient failed an identity verification attempt`,
+      you: msg`You failed an identity verification attempt`,
+      user: msg`${user} failed an identity verification attempt`,
+    }))
+    .with({ type: DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_ACCESS_AUTH_IDENTITY_APPROVED }, ({ data }) => ({
+      anonymous: msg`The identity of ${data.recipientName} was approved manually`,
+      you: msg`You approved the identity of ${data.recipientName} manually`,
+      user: msg`${user} approved the identity of ${data.recipientName} manually`,
+    }))
+    .with({ type: DOCUMENT_AUDIT_LOG_TYPE.DOCUMENT_ACCESS_AUTH_IDENTITY_RESET }, ({ data }) => ({
+      anonymous: msg`Identity verification attempts of ${data.recipientName} were reset`,
+      you: msg`You reset the identity verification attempts of ${data.recipientName}`,
+      user: msg`${user} reset the identity verification attempts of ${data.recipientName}`,
+    }))
     .with({ type: DOCUMENT_AUDIT_LOG_TYPE.EMAIL_SENT }, ({ data }) => {
       if (data.isResending) {
         return {

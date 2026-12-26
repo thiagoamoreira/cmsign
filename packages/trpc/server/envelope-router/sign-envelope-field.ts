@@ -3,6 +3,7 @@ import { isBase64Image } from '@documenso/lib/constants/signatures';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { validateFieldAuth } from '@documenso/lib/server-only/document/validate-field-auth';
 import { lockFieldForSigning } from '@documenso/lib/server-only/field/lock-field-for-signing';
+import { assertRecipientIdentityVerified } from '@documenso/lib/server-only/identity-verification/assert-recipient-identity-verified';
 import { assertSenderNotDisabled } from '@documenso/lib/server-only/user/assert-user-not-disabled';
 import { DOCUMENT_AUDIT_LOG_TYPE } from '@documenso/lib/types/document-audit-logs';
 import { createDocumentAuditLogData } from '@documenso/lib/utils/document-audit-logs';
@@ -18,7 +19,6 @@ import { assertRecipientNotExpired } from '@documenso/lib/utils/recipients';
 import { prisma } from '@documenso/prisma';
 import { DocumentStatus, type Field, FieldType, type Recipient, RecipientRole, SigningStatus } from '@prisma/client';
 import { match } from 'ts-pattern';
-
 import { procedure } from '../trpc';
 import {
   type TSignEnvelopeFieldValue,
@@ -104,6 +104,8 @@ export const signEnvelopeFieldRoute = procedure
     // Both are checked because an assistant may insert values into a field belonging to
     // another recipient, and neither signing window may have closed. For every other
     // role these reference the same recipient.
+    await assertRecipientIdentityVerified({ envelope, recipient });
+
     assertRecipientNotExpired(recipient);
     assertRecipientNotExpired(field.recipient);
 

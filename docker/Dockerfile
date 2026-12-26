@@ -123,6 +123,18 @@ COPY --from=builder --chown=nodejs:nodejs /app/patches ./patches
 
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
+# The lockfile has no "libc" field for @napi-rs/canvas, so npm may install the
+# glibc binding on Alpine. Fetch the musl binding for this architecture explicitly.
+RUN ARCH="$(node -p process.arch)" \
+    && VERSION="$(node -p "require('./node_modules/@napi-rs/canvas/package.json').version")" \
+    && PKG="@napi-rs/canvas-linux-${ARCH}-musl" \
+    && if [ ! -d "node_modules/${PKG}" ]; then \
+         cd /tmp && npm pack "${PKG}@${VERSION}" --silent \
+         && mkdir -p "/app/node_modules/${PKG}" \
+         && tar xzf /tmp/napi-rs-canvas-linux-*-musl-*.tgz -C "/app/node_modules/${PKG}" --strip-components=1 \
+         && rm -f /tmp/*.tgz && npm cache clean --force; \
+       fi
+
 # Strip build-time residue that ships as production dependencies but is never
 # executed at runtime.
 RUN rm -rf \

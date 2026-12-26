@@ -12,6 +12,8 @@ export const ZDocumentAuthTypesSchema = z.enum([
   'EXTERNAL_TWO_FACTOR_AUTH',
   'PASSWORD',
   'EXPLICIT_NONE',
+  'IDENTITY_SELFIE',
+  'IDENTITY_FACE_MATCH',
 ]);
 
 export const DocumentAuth = ZDocumentAuthTypesSchema.Enum;
@@ -50,6 +52,21 @@ const ZDocumentAuthExternal2FASchema = z.object({
 });
 
 /**
+ * CM Sign: the recipient photographs an ID document and records a live selfie before seeing the document.
+ * Verified through the recipient's identity verification record, so no value is sent with the request.
+ */
+const ZDocumentAuthIdentitySelfieSchema = z.object({
+  type: z.literal(DocumentAuth.IDENTITY_SELFIE),
+});
+
+/**
+ * CM Sign: like IDENTITY_SELFIE, and the selfie must also match the face on the ID document.
+ */
+const ZDocumentAuthIdentityFaceMatchSchema = z.object({
+  type: z.literal(DocumentAuth.IDENTITY_FACE_MATCH),
+});
+
+/**
  * All the document auth methods for both accessing and actioning.
  */
 export const ZDocumentAuthMethodsSchema = z.discriminatedUnion('type', [
@@ -59,6 +76,8 @@ export const ZDocumentAuthMethodsSchema = z.discriminatedUnion('type', [
   ZDocumentAuth2FASchema,
   ZDocumentAuthExternal2FASchema,
   ZDocumentAuthPasswordSchema,
+  ZDocumentAuthIdentitySelfieSchema,
+  ZDocumentAuthIdentityFaceMatchSchema,
 ]);
 
 /**
@@ -70,11 +89,19 @@ export const ZDocumentAccessAuthSchema = z.discriminatedUnion('type', [
   ZDocumentAuthAccountSchema,
   ZDocumentAuth2FASchema,
   ZDocumentAuthExternal2FASchema,
+  ZDocumentAuthIdentitySelfieSchema,
+  ZDocumentAuthIdentityFaceMatchSchema,
 ]);
 export const ZDocumentAccessAuthTypesSchema = z
-  .enum([DocumentAuth.ACCOUNT, DocumentAuth.TWO_FACTOR_AUTH, DocumentAuth.EXTERNAL_TWO_FACTOR_AUTH])
+  .enum([
+    DocumentAuth.ACCOUNT,
+    DocumentAuth.TWO_FACTOR_AUTH,
+    DocumentAuth.EXTERNAL_TWO_FACTOR_AUTH,
+    DocumentAuth.IDENTITY_SELFIE,
+    DocumentAuth.IDENTITY_FACE_MATCH,
+  ])
   .describe(
-    'The type of authentication required for the recipient to access the document. For EXTERNAL_TWO_FACTOR_AUTH, Documenso sends the code to the external 2FA endpoint of your team in a recipient.external_2fa_requested request, and you deliver it to the recipient yourself.',
+    'The type of authentication required for the recipient to access the document. For EXTERNAL_TWO_FACTOR_AUTH, Documenso sends the code to the external 2FA endpoint of your team in a recipient.external_2fa_requested request, and you deliver it to the recipient yourself. IDENTITY_SELFIE and IDENTITY_FACE_MATCH make the recipient photograph an ID document and record a live selfie (and, for IDENTITY_FACE_MATCH, match it to the ID photo) before viewing the document.',
   );
 
 /**
@@ -103,11 +130,19 @@ export const ZRecipientAccessAuthSchema = z.discriminatedUnion('type', [
   ZDocumentAuthAccountSchema,
   ZDocumentAuth2FASchema,
   ZDocumentAuthExternal2FASchema,
+  ZDocumentAuthIdentitySelfieSchema,
+  ZDocumentAuthIdentityFaceMatchSchema,
 ]);
 export const ZRecipientAccessAuthTypesSchema = z
-  .enum([DocumentAuth.ACCOUNT, DocumentAuth.TWO_FACTOR_AUTH, DocumentAuth.EXTERNAL_TWO_FACTOR_AUTH])
+  .enum([
+    DocumentAuth.ACCOUNT,
+    DocumentAuth.TWO_FACTOR_AUTH,
+    DocumentAuth.EXTERNAL_TWO_FACTOR_AUTH,
+    DocumentAuth.IDENTITY_SELFIE,
+    DocumentAuth.IDENTITY_FACE_MATCH,
+  ])
   .describe(
-    'The type of authentication required for the recipient to access the document. For EXTERNAL_TWO_FACTOR_AUTH, Documenso sends the code to the external 2FA endpoint of your team in a recipient.external_2fa_requested request, and you deliver it to the recipient yourself.',
+    'The type of authentication required for the recipient to access the document. For EXTERNAL_TWO_FACTOR_AUTH, Documenso sends the code to the external 2FA endpoint of your team in a recipient.external_2fa_requested request, and you deliver it to the recipient yourself. IDENTITY_SELFIE and IDENTITY_FACE_MATCH make the recipient photograph an ID document and record a live selfie (and, for IDENTITY_FACE_MATCH, match it to the ID photo) before viewing the document.',
   );
 
 /**

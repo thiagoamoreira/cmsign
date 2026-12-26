@@ -10,6 +10,7 @@ import { DOCUMENT_AUDIT_LOG_TYPE } from '@documenso/lib/types/document-audit-log
 import { extractDocumentAuthMethods } from '@documenso/lib/utils/document-auth';
 import { mapSecondaryIdToDocumentId } from '@documenso/lib/utils/envelope';
 import { getTranslations } from '@documenso/lib/utils/i18n';
+import { getIdentityCertificateAuthLevel } from '@documenso/lib/utils/identity-certificate';
 import { Card, CardContent } from '@documenso/ui/primitives/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@documenso/ui/primitives/table';
 import { msg } from '@lingui/core/macro';
@@ -146,7 +147,9 @@ export default function SigningCertificate({ loaderData }: Route.ComponentProps)
 
     const actionAuthMethod = insertedAuditLogsWithFieldAuth.at(0)?.data?.fieldSecurity?.type;
 
-    let authLevel = match(actionAuthMethod)
+    let authLevel = getIdentityCertificateAuthLevel(_, auditLogs, recipientId);
+
+    authLevel ??= match(actionAuthMethod)
       .with('ACCOUNT', () => _(msg`Account Re-Authentication`))
       .with('TWO_FACTOR_AUTH', () => _(msg`Two-Factor Re-Authentication`))
       .with('PASSWORD', () => _(msg`Password Re-Authentication`))
@@ -169,6 +172,7 @@ export default function SigningCertificate({ loaderData }: Route.ComponentProps)
         .with('ACCOUNT', () => _(msg`Account Authentication`))
         .with('TWO_FACTOR_AUTH', () => _(msg`Two-Factor Authentication`))
         .with('EXTERNAL_TWO_FACTOR_AUTH', () => _(msg`External Two-Factor Authentication`))
+        .with('IDENTITY_SELFIE', 'IDENTITY_FACE_MATCH', () => _(msg`Identity verification`))
         .with(undefined, () => _(msg`Email`))
         .exhaustive();
     }

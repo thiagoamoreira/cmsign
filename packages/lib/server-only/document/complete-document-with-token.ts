@@ -26,6 +26,7 @@ import { mapSecondaryIdToDocumentId, unsafeBuildEnvelopeIdQuery } from '../../ut
 import { getRecipientsInActiveSigningStep, isRecipientTurnBySigningOrder } from '../../utils/recipient-groups';
 import { isRecipientBefore } from '../../utils/recipients';
 import { lockEnvelope } from '../envelope/lock-envelope';
+import { assertRecipientIdentityVerified } from '../identity-verification/assert-recipient-identity-verified';
 import { getIsRecipientsTurnToSign } from '../recipient/get-is-recipient-turn';
 import { assertSenderNotDisabled } from '../user/assert-user-not-disabled';
 import { triggerWebhook } from '../webhooks/trigger/trigger-webhook';
@@ -117,6 +118,8 @@ export const completeDocumentWithToken = async ({
       });
     }
   }
+
+  await assertRecipientIdentityVerified({ envelope, recipient });
 
   await assertRecipientAccess2FA({ envelope, recipient, accessAuthOptions, userId, requestMetadata });
 

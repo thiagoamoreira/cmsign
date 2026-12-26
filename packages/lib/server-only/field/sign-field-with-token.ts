@@ -14,6 +14,7 @@ import { assertLegacyFieldValueAllowed } from '../../utils/legacy-field-signing'
 import { getRecipientFieldsWhereInput } from '../../utils/recipient-queries';
 import { assertRecipientNotExpired } from '../../utils/recipients';
 import { validateFieldAuth } from '../document/validate-field-auth';
+import { assertRecipientIdentityVerified } from '../identity-verification/assert-recipient-identity-verified';
 import { assertSenderNotDisabled } from '../user/assert-user-not-disabled';
 import { lockFieldForSigning } from './lock-field-for-signing';
 
@@ -98,6 +99,8 @@ export const signFieldWithToken = async ({
   }
 
   assertRecipientNotExpired(recipient);
+
+  await assertRecipientIdentityVerified({ envelope, recipient });
 
   if (recipient.signingStatus === SigningStatus.SIGNED || field.recipient.signingStatus === SigningStatus.SIGNED) {
     throw new Error(`Recipient ${recipient.id} has already signed`);

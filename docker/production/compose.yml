@@ -73,10 +73,24 @@ services:
       - NEXT_PRIVATE_SIGNING_LOCAL_FILE_PATH=${NEXT_PRIVATE_SIGNING_LOCAL_FILE_PATH:-/opt/documenso/cert.p12}
       - NEXT_PRIVATE_SIGNING_PASSPHRASE=${NEXT_PRIVATE_SIGNING_PASSPHRASE}
       - NEXT_PUBLIC_USE_INTERNAL_URL_BROWSERLESS=${NEXT_PUBLIC_USE_INTERNAL_URL_BROWSERLESS}
+      # CM Sign identity verification
+      - NEXT_PRIVATE_IDENTITY_FACE_SERVICE_URL=${NEXT_PRIVATE_IDENTITY_FACE_SERVICE_URL:-http://face:3011}
+      - NEXT_PRIVATE_IDENTITY_FACE_MATCH_MIN_SCORE=${NEXT_PRIVATE_IDENTITY_FACE_MATCH_MIN_SCORE}
+      - NEXT_PRIVATE_IDENTITY_EVIDENCE_RETENTION_DAYS=${NEXT_PRIVATE_IDENTITY_EVIDENCE_RETENTION_DAYS}
+      - NEXT_PUBLIC_IDENTITY_PRIVACY_POLICY_URL=${NEXT_PUBLIC_IDENTITY_PRIVACY_POLICY_URL}
     ports:
       - ${PORT:-3000}:${PORT:-3000}
     volumes:
       - /opt/documenso/cert.p12:/opt/documenso/cert.p12:ro
+
+  # CM Sign: face service for identity verification. Not exposed outside the compose network.
+  face:
+    build: ../../apps/face-service
+    restart: always
+    deploy:
+      resources:
+        limits:
+          memory: 1G
 
 volumes:
   database:

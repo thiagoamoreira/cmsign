@@ -68,6 +68,7 @@ const handleV1Loader = async ({ params, request }: Route.LoaderArgs) => {
     match(auth)
       .with(DocumentAccessAuth.ACCOUNT, () => Boolean(session.user))
       .with(DocumentAccessAuth.TWO_FACTOR_AUTH, DocumentAccessAuth.EXTERNAL_TWO_FACTOR_AUTH, () => true)
+      .with(DocumentAccessAuth.IDENTITY_SELFIE, DocumentAccessAuth.IDENTITY_FACE_MATCH, () => false) // Not supported here
       .exhaustive(),
   );
 

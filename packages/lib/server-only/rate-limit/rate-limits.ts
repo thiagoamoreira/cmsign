@@ -182,3 +182,28 @@ export const envelopeContentRateLimit = createRateLimit({
   max: 20,
   window: '1m',
 });
+
+// ---- CM Sign identity verification (unauthenticated, token based) ----
+
+// Each submission runs the face service, which is CPU heavy.
+export const identityEvidenceRateLimit = createRateLimit({
+  action: 'identity.submit-evidence',
+  max: 10,
+  globalMax: 60,
+  window: '15m',
+});
+
+export const identityChallengeRateLimit = createRateLimit({
+  action: 'identity.start-challenge',
+  max: 20,
+  globalMax: 120,
+  window: '15m',
+});
+
+// Each check runs OCR on the face service; a recipient retaking a blurry photo needs only a few.
+export const identityDocumentRateLimit = createRateLimit({
+  action: 'identity.check-document',
+  max: 15,
+  globalMax: 90,
+  window: '15m',
+});

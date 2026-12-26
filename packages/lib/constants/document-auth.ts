@@ -30,6 +30,14 @@ export const DOCUMENT_AUTH_TYPES: Record<string, DocumentAuthTypeData> = {
     key: DocumentAuth.PASSWORD,
     value: msg`Require password`,
   },
+  [DocumentAuth.IDENTITY_SELFIE]: {
+    key: DocumentAuth.IDENTITY_SELFIE,
+    value: msg`Require identity verification (ID + selfie)`,
+  },
+  [DocumentAuth.IDENTITY_FACE_MATCH]: {
+    key: DocumentAuth.IDENTITY_FACE_MATCH,
+    value: msg`Require identity verification (ID + selfie + face match)`,
+  },
   [DocumentAuth.EXPLICIT_NONE]: {
     key: DocumentAuth.EXPLICIT_NONE,
     value: msg`None (Overrides global settings)`,
